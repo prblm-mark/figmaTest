@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="../../../components/dark-mode-toggle.js"></script>
+  <!-- Text size (rail slider): scales the text tokens; applied before first paint. -->
+  <script src="text-size.js"></script>
   <title>Control Screen — Affino Control Centre</title>
 
   <!-- Base + tokens -->
@@ -966,7 +968,7 @@
         <div class="cc-control__rail-popover cc-control__rail-popover--card" id="cc-rail-textsize" data-aa-panel="text-size" role="dialog" aria-label="Text size" hidden>
           <p class="cc-control__rail-popover-label">Text size</p>
           <div class="font-size-slider">
-            <!-- TODO(backend:ControlScreen) [text-size]: emits input/change only — bind to a font-scale var site-wide and persist the preference per user. -->
+            <!-- TODO(backend:ControlScreen) [text-size]: scales the UI via text-size.js, saved in localStorage only → persist the preference per user on the server. -->
             <input class="font-size-slider__input" type="range" min="1" max="4" step="1" value="2" aria-label="Text size" data-backend-todo="text-size">
           </div>
         </div>

@@ -889,3 +889,7 @@
     z-index: 5;
   }
 }
+
+/* Text size (rail Text size slider) — all CC screens, 2026-12-08.
+ * Text-only scaling: text-size.js generates scaled copies of the font-size and line-height
+ * tokens at runtime (see its header), so there are no rules here. */

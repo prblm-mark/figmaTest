@@ -58,9 +58,11 @@ so a single CSS implementation covers both.
 - **Snap:** the integer `step="1"` makes the thumb snap to four discrete
   positions (0%, 33.3%, 66.7%, 100%).
 - **No tick marks / labels** — the visual matches the Figma design exactly.
-- **No font-scale binding yet** — the slider currently emits `input` /
-  `change` events only. Wire up to `--cc-font-scale` (or similar) when
-  the CC font-scale system lands.
+- **Font-scale binding lives in the shell, not here** — this component only
+  emits `input` / `change`. the CC shell's `ControlScreen/text-size.js` (2026-12-08, loaded on every CC screen)
+  listens for them, sets `data-cc-text-size` on `<html>` and scales the text
+  tokens only (font sizes + line heights; S 87.5% / M 100% / L 112.5% /
+  XL 125%). Spacing and icons do not change.
 
 ---
 
