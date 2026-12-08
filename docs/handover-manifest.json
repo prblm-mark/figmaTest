@@ -299,7 +299,7 @@
      "id": "text-size",
      "category": "needs-backend",
      "element": "Rail Text-size slider (FontSizeSlider)",
-     "current": "Emits input/change events only; not bound to any font-scale variable.",
+     "current": "All CC screens (2026-12-08): ControlScreen/text-size.js scales text only (font-size + line-height tokens; S 87.5% / M / L 112.5% / XL 125%; spacing and icons unchanged) and saves the step in localStorage cc-text-size.",
      "needs": "Bind to a font-scale CSS var site-wide and persist the preference per user."
     },
     {
