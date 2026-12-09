@@ -96,6 +96,13 @@
   color: var(--cc-mainmenu-icon);
 }
 
+/* Keyboard focus ring sits INSIDE the button (designer, 2026-12-09), matching the menu panels and
+ * the utility rail (`.actions-menu__btn` already insets it). base.css draws it 2px outside, where
+ * the narrow rail cropped it. */
+.cc-sidebar__btn:focus-visible {
+  outline-offset: -2px;
+}
+
 /* Active workspace button — bg highlight + brightened icon. */
 .cc-sidebar__btn--active,
 .cc-sidebar__btn[aria-current="true"],
