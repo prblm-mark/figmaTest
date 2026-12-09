@@ -151,6 +151,18 @@
  * The MainMenuItem button inside the <li> is `width: 100%` and therefore
  * fills the row. Without stretch, <li> shrinks to content and the button
  * collapses with it. */
+/* Keyboard focus ring sits INSIDE the row (designer, 2026-12-09). base.css draws `:focus-visible`
+ * 2px OUTSIDE the element (outline-offset: 2px), but the rows fill the full width of
+ * `.cc-menu__items`, a scroll container that clips its overflow — so the ring's left and right
+ * edges were cut off. An inset ring (-2px) stays fully visible without changing row size or the
+ * list's padding. Covers every focusable row in the panels: main items, sub-items and their pin
+ * buttons, CRM quick-adds, Recent records. */
+.cc-menu button:focus-visible,
+.cc-menu a:focus-visible,
+.cc-menu [tabindex]:focus-visible {
+  outline-offset: -2px;
+}
+
 .cc-menu__items {
   display: flex;
   flex-direction: column;
