@@ -59,6 +59,7 @@
 | Status size (Lg) | `var(--ao-font-fixed-xs)` | 14px |
 | Status colour | `var(--ao-text-contrast)` | |
 | Update button bg (override) | `var(--ao-surface-success)` | Case-B scoped to `.upgrade-card .btn--primary` |
+| Update button label (override) | `var(--ao-text-invert)` | Figma binds the label to `text-invert` (white both themes); set in the same Case-B override so dark mode does not inherit `--ao-btn-primary-text` (near-black). Fixed 2026-12-09. |
 
 ---
 
