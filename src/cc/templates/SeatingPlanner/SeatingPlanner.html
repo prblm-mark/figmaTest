@@ -9,6 +9,8 @@
   <script src="../../../styles/theme-param.js"></script>
   <!-- Text size (rail slider): scales the text tokens; applied before first paint. -->
   <script src="../ControlScreen/text-size.js"></script>
+  <!-- Rail tooltips: names the icon-only rail buttons on hover (1s). -->
+  <script src="../ControlScreen/rail-tooltips.js"></script>
   <title>Seating Planner — Affino Control Centre</title>
 
   <!-- Base + tokens -->
@@ -113,12 +115,12 @@
 
       <nav class="cc-sidebar" role="toolbar" aria-label="Workspace switcher">
         <div class="cc-sidebar__brand" role="img" aria-label="Affino"></div>
-        <button type="button" class="cc-sidebar__btn cc-sidebar__btn--active" data-cc-target="control" aria-controls="cc-d-control" aria-current="true" aria-label="Workspace settings"><i data-lucide="sliders-vertical" aria-hidden="true"></i></button>
+        <button type="button" class="cc-sidebar__btn cc-sidebar__btn--active" data-cc-target="control" aria-controls="cc-d-control" aria-current="true" aria-label="Control"><i data-lucide="sliders-vertical" aria-hidden="true"></i></button>
         <button type="button" class="cc-sidebar__btn" data-cc-target="crm" aria-controls="cc-d-crm" aria-label="CRM"><i data-lucide="user-cog" aria-hidden="true"></i></button>
         <button type="button" class="cc-sidebar__btn" data-cc-target="analysis" aria-controls="cc-d-analysis" aria-label="Analysis"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i></button>
         <button type="button" class="cc-sidebar__btn" data-cc-target="favourites" aria-controls="cc-d-favourites" aria-label="Favourites"><i data-lucide="star" aria-hidden="true"></i></button>
-        <button type="button" class="cc-sidebar__btn" aria-label="Organisation"><i data-lucide="network" aria-hidden="true"></i></button>
-        <button type="button" class="cc-sidebar__btn" aria-label="Profile"><i data-lucide="circle-user" aria-hidden="true"></i></button>
+        <button type="button" class="cc-sidebar__btn" aria-label="Content Structure"><i data-lucide="network" aria-hidden="true"></i></button>
+        <button type="button" class="cc-sidebar__btn" aria-label="My Content"><i data-lucide="circle-user" aria-hidden="true"></i></button>
       </nav>
 
       <!-- Panel: Control (docked open by default — Menu Open Desktop variant) -->
@@ -278,12 +280,12 @@
 
       <nav class="cc-sidebar cc-sidebar--mobile" role="toolbar" aria-label="Workspace switcher">
         <div class="cc-sidebar__brand" role="img" aria-label="Affino"></div>
-        <button type="button" class="cc-sidebar__btn" data-cc-target="control" aria-controls="cc-m-control" aria-label="Workspace settings"><i data-lucide="sliders-vertical" aria-hidden="true"></i></button>
+        <button type="button" class="cc-sidebar__btn" data-cc-target="control" aria-controls="cc-m-control" aria-label="Control"><i data-lucide="sliders-vertical" aria-hidden="true"></i></button>
         <button type="button" class="cc-sidebar__btn" data-cc-target="crm" aria-controls="cc-m-crm" aria-label="CRM"><i data-lucide="user-cog" aria-hidden="true"></i></button>
         <button type="button" class="cc-sidebar__btn" data-cc-target="analysis" aria-controls="cc-m-analysis" aria-label="Analysis"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i></button>
         <button type="button" class="cc-sidebar__btn" data-cc-target="favourites" aria-controls="cc-m-favourites" aria-label="Favourites"><i data-lucide="star" aria-hidden="true"></i></button>
-        <button type="button" class="cc-sidebar__btn" aria-label="Organisation"><i data-lucide="network" aria-hidden="true"></i></button>
-        <button type="button" class="cc-sidebar__btn" aria-label="Profile"><i data-lucide="circle-user" aria-hidden="true"></i></button>
+        <button type="button" class="cc-sidebar__btn" aria-label="Content Structure"><i data-lucide="network" aria-hidden="true"></i></button>
+        <button type="button" class="cc-sidebar__btn" aria-label="My Content"><i data-lucide="circle-user" aria-hidden="true"></i></button>
         <button type="button" class="cc-sidebar__btn" data-cc-toggle-extras aria-expanded="false" aria-label="More options"><i data-lucide="ellipsis-vertical" aria-hidden="true"></i></button>
         <button type="button" class="cc-sidebar__btn" data-cc-rail-extra hidden aria-label="AI"><i data-lucide="sparkles" aria-hidden="true"></i></button>
         <button type="button" class="cc-sidebar__btn" data-cc-rail-extra hidden aria-label="Info"><i data-lucide="info" aria-hidden="true"></i></button>

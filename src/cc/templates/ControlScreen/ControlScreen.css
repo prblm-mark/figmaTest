@@ -893,3 +893,22 @@
 /* Text size (rail Text size slider) — all CC screens, 2026-12-08.
  * Text-only scaling: text-size.js generates scaled copies of the font-size and line-height
  * tokens at runtime (see its header), so there are no rules here. */
+
+/* Rail tooltips (rail-tooltips.js, 2026-12-09) — placement only; the look is the Tooltip component.
+ * One node, fixed to the viewport so no rail/panel overflow clips it. JS sets `top` to the button's
+ * vertical centre and `left` (left rail) or `right` (utility rail) to the button's edge; the gap to
+ * the button is the margin here. Above every shell layer and the dropdown panels (1000).
+ * `.tooltip.cc-rail-tip` (two classes) so it beats Tooltip.css's `.tooltip { position: relative }`
+ * whatever the load order — the script may link Tooltip.css after this file. */
+.tooltip.cc-rail-tip {
+  position: fixed;
+  z-index: 1100;
+  pointer-events: none;
+  transform: translateY(-50%);
+  margin-inline-start: var(--ao-spacing-3);    /* 8 — gap to the left rail */
+}
+
+.tooltip.cc-rail-tip--start {
+  margin-inline-start: 0;
+  margin-inline-end: var(--ao-spacing-3);      /* 8 — gap to the utility rail */
+}
