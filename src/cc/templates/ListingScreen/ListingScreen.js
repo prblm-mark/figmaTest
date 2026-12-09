@@ -2660,6 +2660,26 @@
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();
       }
+      /* A facet taken OFF the bar leaves "Added" at once (designer,
+         2026-12-09: a deselected chip left sitting under "Added" read as still
+         added). Adding still waits for the next open — see groupMoreFilters. */
+      if (!on) returnToAll(facet);
+    }
+
+    function returnToAll(facet) {
+      var group = facet.closest('[data-more-filters-group="added"]');
+      if (!group) return;
+      var card = facet.closest('.filter-dropdowns--more');
+      var all = card.querySelector('[data-more-filters-group="all"] .filter-dropdowns__facets');
+      var name = facet.getAttribute('data-filter-name');
+      var next = Array.prototype.filter.call(all.children, function (c) {
+        return c.getAttribute('data-filter-name').localeCompare(name) > 0;
+      })[0];
+      all.insertBefore(facet, next || null);
+      /* Refocus the moved chip so a keyboard user keeps their place. */
+      var trigger = facet.querySelector('.filter-item__trigger');
+      if (trigger && document.activeElement === document.body) trigger.focus({ preventScroll: true });
+      searchMoreFilters(card);
     }
 
     /* ── Add Filters: search + "Added first" ──────────────────
