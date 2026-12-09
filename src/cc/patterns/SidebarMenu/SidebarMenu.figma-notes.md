@@ -68,10 +68,10 @@ affino.com from the Hub's control profiles (cache of 2026-09-21): 11 modules,
 the screens, with a "Settings" group that does not exist in the product).
 
 - **Structure matches affino.com/control/** (designer's call): modules in their
-  SortOrder; within a module, its own sections (`CenterPageGroupName`, e.g.
-  Manage / Import Export / Settings) in the module's declared order; screens by
-  SortOrder within a section. Rendered flat — the design has no section heading
-  row — so the grouping shows as order. Screens hidden from their module page
+  SortOrder. Within a module the sections (`CenterPageGroupName`, e.g. Manage /
+  Import Export / Settings) are flattened — the design has no section heading
+  row — and the module's items are then listed **A–Z** (designer, 2026-12-09;
+  before that they kept live section/SortOrder order). Screens hidden from their module page
   (`ShowOnCenterPage` false — one, Design Script Sections) are left out.
 - **11 of the 12 live modules** (designer's call), Custom (client-bespoke
   modules) included; **System Management is dropped** from the demo — it is
@@ -89,6 +89,13 @@ the screens, with a "Settings" group that does not exist in the product).
 - **Loaded on:** this demo and the seven CC screens (ControlScreen, ControlHub,
   SeatingPlanner, and the four listing screens). Not the Menu pattern demo,
   which is a static gallery of menu states and does not run this script.
+
+- **Search reaches nested items** (2026-12-09): a group shows when its own label
+  matches (all its items shown) or when any of its items match — then only the
+  matches show and the group expands to reveal them ("articles" → Content >
+  Articles, Articles Report; Marketing > Converting Articles Report). Each
+  group's pre-search open/closed state is restored when the query is cleared.
+  Before, a group whose own label did not match was hidden with its matches inside it.
 
 Verified in headless Chrome on all eight pages: 11 groups in live order, 404
 items, 11 group icons rendered, a pin on every item, 8 analysis groups; a group
