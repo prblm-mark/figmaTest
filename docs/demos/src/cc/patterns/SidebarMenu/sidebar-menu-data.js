@@ -2767,8 +2767,9 @@ var CC_SIDEBAR_MENU = {
  * grouped by question ("Audience", "Revenue") rather than by module.
  * Items are sorted A–Z by sidebar-menu.js. Nothing navigates.
  *
- * CRM: the CRM rail panel's quick-add buttons and Recent records, as in
- * the Menu pattern's expanded state (Figma). Display only.
+ * CRM: the CRM rail panel's quick-add buttons and Recent records. Started
+ * from the Menu pattern's expanded state (Figma: 6 quick-adds); 4 more added
+ * for demos (Projects, Contracts, Bills, Meetings). Display only.
  *
  * TODO(backend:ControlScreen) [sidebar-demo-menus]: Analysis + CRM panel
  * contents are made up → real Analysis menu from GET /control/menu; CRM
@@ -2814,7 +2815,8 @@ CC_SIDEBAR_MENU.analysis = [
 ];
 
 CC_SIDEBAR_MENU.crm = {
-  "quickAdd": ["Contacts", "Accounts", "Opportunities", "Contact Lists", "Contact Notes", "Tasks"],
+  "quickAdd": ["Contacts", "Accounts", "Opportunities", "Projects", "Contracts", "Bills",
+               "Contact Lists", "Contact Notes", "Tasks", "Meetings"],
   "recent": [
     "Daisy Smith, Jacobs Media", "Kenji Tanaka, Global Reach", "Priya Patel, Zenith Systems",
     "Omar Hassan, Apex Innovations", "Carlos Alvarez, Summit Group", "Mei Lin, Infinity Enterprises",
