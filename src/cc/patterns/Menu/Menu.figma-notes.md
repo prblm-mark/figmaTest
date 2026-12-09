@@ -67,6 +67,7 @@ Type controls layout; State controls which item is selected/expanded and whether
 | CRM `crm-btn` line-height | `normal` (Figma `leading: normal`, node 4061:17843); set explicitly for the same reason |
 | CRM `crm-btn` height | `min-height: --ao-spacing-8` (40) + block padding `--ao-spacing-3` (8) — **deliberate divergence from Figma** (designer, 2026-12-09): matches the MainMenuItem rows of the Control/Analysis panels. Figma draws 6px block padding. Inline padding unchanged (`--ao-spacing-3`) |
 | CRM `crm-btn` icon | Lucide `plus` — **divergence from Figma's square-plus** (designer, 2026-12-09) |
+| CRM quick-add group gap | `0` — **divergence from Figma's 4px** (designer, 2026-12-09); rows sit flush. The Recent group keeps `--ao-spacing-1` |
 | CRM Recent heading colour | `--ao-text-invert` (white, bold) |
 | CRM Recent item colour | rest: `--ao-text-invert-secondary`, hover: `--ao-text-invert` |
 | CRM Recent chevron colour | rest: `--ao-icon-invert-secondary`, hover (on row): `--cc-mainmenu-icon` |
