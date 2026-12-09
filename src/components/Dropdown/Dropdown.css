@@ -220,6 +220,37 @@
 
 .dropdown__panel--filter-views {
   min-width: var(--ao-size-3); /* 192px */
+  /* Same width as before (designer, 2026-12-09): the panel used to size itself to its trigger
+   * (or 192px, whichever is wider) and WRAP longer view names onto a second line. Now it keeps
+   * that width and truncates instead. `max-content` lets short lists stay compact; the cap is the
+   * trigger's width via `100%` of the `.dropdown` wrapper, never less than 192px. */
+  width: max-content;
+  max-width: max(var(--ao-size-3), 100%);
+}
+
+/* View names: one line, ellipsis when too long (designer, 2026-12-09). The label span is an
+ * inline-flex column in DropdownItem (for its hover-weight width reservation), and `text-overflow`
+ * cannot reach text inside a flex box — so here it becomes a BLOCK that can shrink (`min-width: 0`)
+ * and clip. Its `::before` reservation becomes a zero-height block too, so it still reserves the
+ * hover weight's width without pushing the visible text along the line. */
+.dropdown__panel--filter-views .dropdown-item > span[data-text] {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dropdown__panel--filter-views .dropdown-item > span[data-text]::before {
+  display: block;
+}
+
+/* Rows without the tick still keep its column free: the hover "…" actions trigger overlays that
+ * slot (`.dropdown-item__more`), and a truncated name used to run underneath it. The reserved space
+ * is the tick's own — icon + the item's gap — so every name stops at the same edge. */
+.dropdown__view .dropdown-item:not([aria-checked="true"]) > span[data-text] {
+  margin-inline-end: calc(var(--ao-icon-size-sm) + var(--ao-spacing-3));
 }
 
 /* Filter-views rows hover to the softer --ao-surface-minimal (vs the default
