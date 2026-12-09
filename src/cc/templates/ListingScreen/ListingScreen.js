@@ -2968,7 +2968,15 @@
       /* A row with no snapshot is one of the shipped mock views (or a brand-new
          empty one), which stand for the unfiltered listing. */
       var creating = !!bar && bar.classList.contains('filter-bar--new-view');
-      restore(view && views.has(view) ? views.get(view) : baseline, creating);
+      /* Create keeps what is on the bar: New View already started from a clean
+         slate (see the mode listener below), so anything there now was put
+         there while naming it. Restoring the baseline here threw those away. */
+      if (creating) {
+        createdInNewView = true;
+        if (bar && typeof bar.resetSaveView === 'function') bar.resetSaveView(config.filterValues);
+      } else {
+        restore(view && views.has(view) ? views.get(view) : baseline, false);
+      }
       /* Create: the defaults picked back while naming are part of the new view,
          so it gets a snapshot of its own — without one, leaving it and coming
          back fell through to the baseline and they were gone. In memory only;
@@ -2986,6 +2994,34 @@
       if (mode !== 'new-view' && bar.classList.contains('filter-bar--view-empty')) return;
       config.shown.slice().forEach(toggleShown);
     });
+
+    /* New View is a CLEAN SLATE (designer, 2026-12-09). It used to hide only
+       the screen's default chips: filters the user had added stayed on the bar,
+       and their values went on filtering the table. Now entering it clears the
+       added filters and every value; cancelling (× on the name) puts back the
+       view the user came from. Columns are a layout, not a filter, so they stay. */
+    var beforeNewView = null;
+    var createdInNewView = false;
+    document.addEventListener('filter-bar:mode', function (e) {
+      var mode = e.detail && e.detail.mode;
+      if (mode === 'new-view') {
+        if (beforeNewView) return;
+        beforeNewView = snapshot();
+        createdInNewView = false;
+        var clean = snapshot();
+        clean.added = [];
+        clean.shown = [];
+        clean.filterValues = {};
+        config.page = 1;
+        restore(clean, false);
+        return;
+      }
+      if (!beforeNewView) return;
+      if (!createdInNewView) restore(beforeNewView, false);
+      beforeNewView = null;
+    /* Capture: ahead of the listener above, which drops picked-back defaults
+       on a mode change — the snapshot must be taken before it does. */
+    }, true);
 
     /* Drag to reorder. The row is only made draggable while the pointer is on
        its grip, so the checkbox stays clickable and a stray drag on the label
