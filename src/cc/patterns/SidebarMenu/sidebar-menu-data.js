@@ -20,7 +20,9 @@
  *
  * analysis: the Analysis rail panel, DERIVED from the same data — each
  * module's analysis sections ("Analysis", "Sales Analysis", "Subscription
- * Analysis"), not a keyword match on screen names.
+ * Analysis"), not a keyword match on screen names. NOT SHOWN since
+ * 2026-12-09: it only repeated the Control menu, so the placeholder block at
+ * the end of this file replaces it (and adds the CRM panel's contents).
  *
  * Icons: Lucide names per module. Security (shield) is a new pick — not from
  * Figma.
@@ -2750,5 +2752,72 @@ var CC_SIDEBAR_MENU = {
         }
       ]
     }
+  ]
+};
+
+/* ===================================================================
+ * DEMO PLACEHOLDER MENUS — NOT real data (designer, 2026-12-09).
+ * Hand-written, kept apart from the generated snapshot above; keep this
+ * block when regenerating that.
+ *
+ * Analysis: the snapshot has no Analysis menu of its own — deriving one
+ * from each module's analysis sections only repeated the Control menu
+ * under the same module names. Until the real Analysis menu is known
+ * (no Control Centre access to read it), this is a plausible stand-in,
+ * grouped by question ("Audience", "Revenue") rather than by module.
+ * Items are sorted A–Z by sidebar-menu.js. Nothing navigates.
+ *
+ * CRM: the CRM rail panel's quick-add buttons and Recent records, as in
+ * the Menu pattern's expanded state (Figma). Display only.
+ *
+ * TODO(backend:ControlScreen) [sidebar-demo-menus]: Analysis + CRM panel
+ * contents are made up → real Analysis menu from GET /control/menu; CRM
+ * quick-adds from the operator's permitted record types and Recent from
+ * GET /crm/recent (the operator's last-viewed records).
+ * =================================================================== */
+CC_SIDEBAR_MENU.analysis = [
+  { "name": "Dashboards", "icon": "layout-dashboard", "items": [
+    { "name": "Overview" }, { "name": "Live Dashboard" }, { "name": "Audience Dashboard" },
+    { "name": "Sales Dashboard" }, { "name": "Subscription Dashboard" }, { "name": "Campaign Dashboard" },
+    { "name": "AI Dashboard" } ] },
+  { "name": "Audience", "icon": "users", "items": [
+    { "name": "Live Users" }, { "name": "User Analysis" }, { "name": "Visitor Segments" },
+    { "name": "Geography" }, { "name": "Devices and Browsers" }, { "name": "Retention Cohorts" },
+    { "name": "Member Growth" }, { "name": "Logged-in vs Anonymous" } ] },
+  { "name": "Content", "icon": "file-text", "items": [
+    { "name": "Content Performance" }, { "name": "Top Visits" }, { "name": "Articles Report" },
+    { "name": "Engagement and Read Time" }, { "name": "Search Terms" }, { "name": "Broken Links" },
+    { "name": "Unused Content" }, { "name": "Author Performance" } ] },
+  { "name": "Acquisition", "icon": "megaphone", "items": [
+    { "name": "Traffic Sources" }, { "name": "Referral Analysis" }, { "name": "Campaign Attribution" },
+    { "name": "Conversion Funnels" }, { "name": "Lifecycle Analysis" }, { "name": "Landing Pages" },
+    { "name": "UTM Report" } ] },
+  { "name": "Messaging", "icon": "mail", "items": [
+    { "name": "Message Analysis" }, { "name": "Open and Click Rates" }, { "name": "Mailing List Growth" },
+    { "name": "Unsubscribes and Bounces" }, { "name": "Email Send Logs" }, { "name": "Newsletter Performance" } ] },
+  { "name": "Revenue", "icon": "badge-pound-sterling", "items": [
+    { "name": "Sales Report" }, { "name": "Sales Leaderboard" }, { "name": "Sales Targets" },
+    { "name": "Revenue by Product" }, { "name": "Subscription Revenue" }, { "name": "Deferred Income" },
+    { "name": "Churn and Renewals" }, { "name": "Coupons Report" }, { "name": "Tax Summary" } ] },
+  { "name": "Advertising", "icon": "presentation", "items": [
+    { "name": "Ad Campaign Analysis" }, { "name": "Impressions and Clicks" }, { "name": "Inventory Fill Rate" },
+    { "name": "Advertiser Report" }, { "name": "Placement Performance" } ] },
+  { "name": "Events", "icon": "calendar-days", "items": [
+    { "name": "Registrations" }, { "name": "Attendance" }, { "name": "Ticket Sales" },
+    { "name": "Sponsor Report" }, { "name": "Session Popularity" } ] },
+  { "name": "AI", "icon": "sparkles", "items": [
+    { "name": "AI Usage" }, { "name": "AI Report" }, { "name": "Prompt Analysis" },
+    { "name": "Answer Feedback" } ] },
+  { "name": "System", "icon": "server", "items": [
+    { "name": "Search Analysis" }, { "name": "Storage Analysis" }, { "name": "Data and Service Usage" },
+    { "name": "Bot Access Logs" }, { "name": "Audit Log" }, { "name": "Page Speed" } ] }
+];
+
+CC_SIDEBAR_MENU.crm = {
+  "quickAdd": ["Contacts", "Accounts", "Opportunities", "Contact Lists", "Contact Notes", "Tasks"],
+  "recent": [
+    "Daisy Smith, Jacobs Media", "Kenji Tanaka, Global Reach", "Priya Patel, Zenith Systems",
+    "Omar Hassan, Apex Innovations", "Carlos Alvarez, Summit Group", "Mei Lin, Infinity Enterprises",
+    "Rajesh Kapoor, Vanguard Corp", "Nadia Silva, Titan Industries"
   ]
 };

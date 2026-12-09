@@ -250,8 +250,15 @@
      "id": "sidebar-nav-data",
      "category": "needs-backend",
      "element": "SidebarMenu Control + Analysis panels on every CC screen (rendered from src/cc/patterns/SidebarMenu/sidebar-menu-data.js)",
-     "current": "Real structure, static snapshot: 404 visible Control Centre screens from affino.com (Hub control profiles, 2026-09-21) — 11 of the 12 modules in live order (System Management, Affino-internal, left out of the demo), each module's sections in order, screens by SortOrder. Analysis panel derived from the modules' analysis sections. Items carry their real /control/ link but do not navigate; no permission filtering.",
+     "current": "Real structure, static snapshot: 404 visible Control Centre screens from affino.com (Hub control profiles, 2026-09-21) — 11 of the 12 modules in live order (System Management, Affino-internal, left out of the demo), each module's sections in order, screens by SortOrder. The Analysis panel is a made-up placeholder since 2026-12-09 (see sidebar-demo-menus). Items carry their real /control/ link but do not navigate; no permission filtering.",
      "needs": "GET /control/menu returning the same shape, filtered by the operator's security rights; make items real links to `link`."
+    },
+    {
+     "id": "sidebar-demo-menus",
+     "category": "needs-backend",
+     "element": "SidebarMenu Analysis panel + CRM panel (quick-adds and Recent), on every CC screen",
+     "current": "MADE UP for demos (2026-12-09), in the placeholder block at the end of sidebar-menu-data.js: 10 Analysis groups / 65 report names grouped by question (Dashboards, Audience, Content, Acquisition, Messaging, Revenue, Advertising, Events, AI, System) with no links, and the CRM panel's 6 quick-add buttons + 8 Recent records from the Menu pattern's expanded Figma state. Nothing navigates or opens.",
+     "needs": "The real Analysis menu from GET /control/menu (it was not in the Hub snapshot); CRM quick-adds from the record types the operator may create; Recent from the operator's last-viewed records (e.g. GET /crm/recent)."
     },
     {
      "id": "zone-selector",
