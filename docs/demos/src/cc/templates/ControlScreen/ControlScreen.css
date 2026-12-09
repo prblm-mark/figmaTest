@@ -207,6 +207,11 @@
   flex: 1 1 auto;
   overflow-y: auto;
   padding: var(--ao-spacing-6);
+  /* Sides match the top (designer, 2026-12-09): the both-edges gutter below is already part of
+     the side inset, so it comes off the padding — 24 visible on every side with a classic bar
+     (9 + 15), and 24 with an overlay one (24 + 0). `--cc-page-gutter` is measured by
+     control-width.js; without it the sides fall back to the full padding. */
+  padding-inline: max(0px, calc(var(--ao-spacing-6) - var(--cc-page-gutter, 0px)));
   display: flex;
   flex-direction: column;
   gap: var(--ao-spacing-7);
@@ -239,9 +244,10 @@
      they have no hover state to reveal an overlay bar.
      `both-edges` + even padding (Mark, 2026-10-29, decision #87088 — the v3 port's
      rule, TASK-547322): the gutter is reserved on BOTH sides, so the page is
-     symmetric whatever the scrollbar is — 24+15 / 24+15 with a classic bar,
-     24 / 24 with an overlay one (macOS trackpads, phones), where the old
-     right-hand trim leaned 24 / 12. No per-device corrections needed. */
+     symmetric whatever the scrollbar is, where the old right-hand trim leaned
+     24 / 12 under overlay bars. Since 2026-12-09 the gutter is taken off the
+     inline padding (`--cc-page-gutter`, above), so the sides read 24 like the
+     top — 9+15 with a classic bar, 24+0 with an overlay one. */
   scrollbar-gutter: stable both-edges;
   scrollbar-width: auto;
   scrollbar-color: var(--cc-actions-menu-primary-bg) transparent;
@@ -638,6 +644,7 @@
 @media (max-width: 767px) {
   .cc-control__page {
     padding: var(--ao-spacing-4);   /* even all round — the both-edges gutter balances itself */
+    padding-inline: max(0px, calc(var(--ao-spacing-4) - var(--cc-page-gutter, 0px)));
   }
 }
 
@@ -829,6 +836,7 @@
 @media (min-width: 768px) {
   .cc-control[data-cc-density="condensed"] .cc-control__page:not(.cc-control__page--flush) {
     padding: var(--ao-spacing-4);
+    padding-inline: max(0px, calc(var(--ao-spacing-4) - var(--cc-page-gutter, 0px)));
   }
   .cc-control[data-cc-density="condensed"] .cc-listing:not([data-listing-template="full"]) {
     --cc-listing-pad-top: var(--ao-spacing-4);
