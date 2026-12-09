@@ -308,6 +308,13 @@
   gap: var(--ao-spacing-1);
 }
 
+/* Quick-add rows sit flush — no gap (designer, 2026-12-09; Figma draws 4px). The rows are already
+   40px tall, and the gap made the label-only list read looser than the iconed main menu. Scoped
+   to the quick-add group, so the Recent group keeps its gap under the "Recent" heading. */
+.cc-menu__crm-group:has(> .cc-menu__crm-btn) {
+  gap: 0;
+}
+
 /* CRM menu button — row: text + plus icon (or chevron). Sibling of crm-groups/crm-group. */
 .cc-menu__crm-btn {
   display: flex;
