@@ -93,7 +93,9 @@
       '</button>' +
       '<ul class="cc-menu__submenu" hidden>' +
         items.map(function (it) {
-          return '<li class="cc-menu__submenu-item" data-control-link="' + esc(it.link) + '">' +
+          // Placeholder items (the demo Analysis menu) have no link.
+          var link = it.link ? ' data-control-link="' + esc(it.link) + '"' : '';
+          return '<li class="cc-menu__submenu-item"' + link + '>' +
             '<span class="cc-menu__submenu-item-label">' + esc(it.name) + '</span></li>';
         }).join('') +
       '</ul></li>';
@@ -116,6 +118,27 @@
       document.querySelectorAll('.cc-menu[data-cc-panel="analysis"] > .cc-menu__items')
         .forEach(function (ul) { ul.innerHTML = analysis; });
     }
+    renderCrmPanel(data.crm);
+  }
+
+  /* CRM rail panel: quick-add buttons + Recent records (demo placeholder data,
+     2026-12-09 — see the data file). Same markup as the Menu pattern's expanded
+     state, so search and styles apply unchanged. Every CRM panel on the page,
+     desktop and mobile, gets the same content. Display only. */
+  function renderCrmPanel(crm) {
+    if (!crm) return;
+    var btns = (crm.quickAdd || []).map(function (name) {
+      return '<button class="cc-menu__crm-btn" type="button"><span class="cc-menu__crm-btn__label">' + esc(name) + '</span>' +
+        '<span class="cc-menu__crm-btn__icon"><i data-lucide="square-plus"></i></span></button>';
+    }).join('');
+    var recent = (crm.recent || []).map(function (label) {
+      return '<button class="cc-menu__recent-item" type="button"><span class="cc-menu__recent-item__label">' + esc(label) + '</span>' +
+        '<span class="cc-menu__recent-item__chevron"><i data-lucide="chevron-down"></i></span></button>';
+    }).join('');
+    var html = '<div class="cc-menu__crm-group">' + btns + '</div>' +
+      (recent ? '<div class="cc-menu__crm-group"><p class="cc-menu__recent-heading">Recent</p>' + recent + '</div>' : '');
+    document.querySelectorAll('.cc-menu--crm .cc-menu__crm-groups')
+      .forEach(function (el) { el.innerHTML = html; });
   }
 
   function initComposite(root) {

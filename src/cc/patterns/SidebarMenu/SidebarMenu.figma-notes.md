@@ -76,9 +76,15 @@ the screens, with a "Settings" group that does not exist in the product).
 - **11 of the 12 live modules** (designer's call), Custom (client-bespoke
   modules) included; **System Management is dropped** from the demo — it is
   Affino-internal. New icon, not from Figma: Security `shield`.
-- **Analysis panel** is derived from each module's analysis sections
-  ("Analysis", "Sales Analysis", "Subscription Analysis") — 8 groups — replacing
-  the hand-written Dashboards/CRM pair.
+- **Analysis panel is a PLACEHOLDER** (designer, 2026-12-09). It used to be derived
+  from each module's analysis sections, which only repeated the Control menu under
+  the same module names; the real Analysis menu is not in the Hub snapshot. It is
+  now 10 made-up groups by question (Dashboards, Audience, Content, Acquisition,
+  Messaging, Revenue, Advertising, Events, AI, System), 65 items, no links — the
+  placeholder block at the end of `sidebar-menu-data.js`.
+- **CRM panel** is rendered from the same placeholder block (`renderCrmPanel`):
+  6 quick-add buttons + 8 Recent records, the Menu pattern's expanded state —
+  desktop and mobile alike. Display only.
 - **How:** `renderMenuData()` in `sidebar-menu.js` replaces the items of every
   `.cc-menu[data-cc-panel="control"|"analysis"] > .cc-menu__items` (desktop and
   mobile) with markup identical to the hand-written markup, BEFORE the
