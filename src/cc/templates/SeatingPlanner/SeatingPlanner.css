@@ -146,6 +146,11 @@
   --sp-pin-gap: var(--ao-spacing-2);
   --sp-group-gap: var(--ao-spacing-2);
   padding: var(--sp-page-pad);
+  /* Sides match the top (designer, 2026-12-09), as on every CC screen: the both-edges gutter is
+     already part of the side inset, so it comes off the inline padding (`--cc-page-gutter`,
+     measured by control-width.js). Inline only — the sticky maths below read `--sp-page-pad` for
+     the BLOCK axis, which is unchanged. */
+  padding-inline: max(0px, calc(var(--sp-page-pad) - var(--cc-page-gutter, 0px)));
   /* 24px, measured on 3515:203890: Header ends at y=258, Frame 279 starts at 282. Was 16 when
      the toolbar was the header's own bottom row and this gap only had to separate a card from a
      row of sheets; it now separates the EVENT from the PLAN, which the team asked to read as two
@@ -488,6 +493,7 @@
   .cc-control__page--seating {
     --sp-page-pad: var(--ao-spacing-4);
     padding: var(--sp-page-pad);
+    padding-inline: max(0px, calc(var(--sp-page-pad) - var(--cc-page-gutter, 0px)));
     /* 16px, measured on 3515:213580: Header ends at y=291, Frame 278 starts at 307. Padding stays
        12, which the same frame confirms (children at x=12). */
     gap: var(--ao-spacing-5);
