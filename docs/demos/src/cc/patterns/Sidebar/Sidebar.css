@@ -69,7 +69,9 @@
   transition: opacity var(--ao-transition-default);
 }
 
-.cc-sidebar-menu:has(.cc-menu[data-cc-panel]:not([hidden])) .cc-sidebar:not(.cc-sidebar--mobile) .cc-sidebar__brand {
+/* Docked panels only (designer, 2026-12-09): the hover flyout (`.cc-menu--floating`) hides its own
+ * wordmark, so fading the rail mark for it left no logo at all, which felt odd. */
+.cc-sidebar-menu:has(.cc-menu[data-cc-panel]:not([hidden]):not(.cc-menu--floating)) .cc-sidebar:not(.cc-sidebar--mobile) .cc-sidebar__brand {
   opacity: 0;
 }
 
