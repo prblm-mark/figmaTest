@@ -187,3 +187,26 @@
 
   window.ccDensity = { apply: apply, fromUrl: fromUrl, stored: stored, resolve: resolve };
 })();
+
+/* Scrollbar gutter width → `--cc-page-gutter` on <html> (designer, 2026-12-09).
+ *
+ * `.cc-control__page` reserves a scrollbar gutter on BOTH edges (decision #87088), so with a
+ * classic scrollbar the side inset was padding + gutter: 24 + 15 = 39px against 24 at the top.
+ * The designer wants the sides to match the top, so ControlScreen.css takes this width off the
+ * inline padding. It has to be MEASURED: a classic bar is ~15px, an overlay one (macOS trackpad,
+ * phones) reserves 0, and page zoom changes it — hence the resize listener (zoom fires resize).
+ * Measured with the page's own `scrollbar-width: auto`. */
+(function () {
+  function measure() {
+    var probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;visibility:hidden;inline-size:100px;block-size:100px;' +
+      'overflow-y:scroll;scrollbar-width:auto;';
+    document.body.appendChild(probe);
+    var w = probe.offsetWidth - probe.clientWidth;
+    probe.remove();
+    document.documentElement.style.setProperty('--cc-page-gutter', w + 'px');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', measure);
+  else measure();
+  window.addEventListener('resize', measure);
+})();
