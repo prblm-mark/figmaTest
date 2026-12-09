@@ -14,7 +14,9 @@
  *     pointer has been off the rails for 300ms ("warm" state), so reading down a rail is quick.
  *   - Keyboard focus (`:focus-visible`) shows it after the same delay.
  *   - Hidden on pointer leave, click, Escape, scroll, and while the button's own popover is open
- *     (`aria-expanded="true"`) — the popover already names it.
+ *     (`aria-expanded="true"`) — the popover already names it. The same goes for a main-menu
+ *     button whose panel is showing, docked or as the hover flyout (2026-12-09): the tip sat on
+ *     top of the flyout's first row.
  *
  * LOOK: the design system's Tooltip component (src/components/Tooltip), with the arrow pointing at
  * the button — Arrow=Left beside the left rail, Arrow=Right beside the right rail. One tooltip node
@@ -58,9 +60,18 @@
     return btn.getAttribute('data-tooltip') || btn.getAttribute('aria-label') || '';
   }
 
+  function panelOpen(btn) {
+    var target = btn.getAttribute('data-cc-target');
+    if (!target) return false;
+    return Array.prototype.some.call(
+      document.querySelectorAll('.cc-menu[data-cc-panel="' + target + '"]:not([hidden])'),
+      function (m) { return m.getBoundingClientRect().width > 0; }
+    );
+  }
+
   function show(btn) {
     var text = labelOf(btn);
-    if (!text || btn.getAttribute('aria-expanded') === 'true') return;
+    if (!text || btn.getAttribute('aria-expanded') === 'true' || panelOpen(btn)) return;
     var r = btn.getBoundingClientRect();
     if (!r.width) return;                                     // hidden rail (mobile copy)
     var right = !!btn.closest('.actions-menu');               // utility rail → tip to the LEFT
