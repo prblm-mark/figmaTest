@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="../../../components/dark-mode-toggle.js"></script>
+  <!-- Theme resolution only — NOT components/dark-mode-toggle.js, which also injects the fixed demo
+       gear tab. Dropped from every CC screen 2026-12-09 (designer): its only option was light/dark,
+       which the User Menu's ThemeToggle already does. Same 'demo-theme' key, applied before first paint. -->
+  <script src="../../../styles/theme-param.js"></script>
   <!-- Text size (rail slider): scales the text tokens; applied before first paint. -->
   <script src="../ControlScreen/text-size.js"></script>
   <title>Seating Planner — Affino Control Centre</title>
