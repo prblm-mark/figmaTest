@@ -67,9 +67,8 @@
      alike. Runs BEFORE initComposite, because the behaviours below bind to
      the items that exist when they run (toggles, search, pins).
 
-     Sections are flattened in order, without headings: the SidebarMenu
-     design has no heading row, so the live page's grouping is carried by
-     the order alone (see the data file). Markup is exactly the hand-written
+     Sections are flattened without headings (the SidebarMenu design has no
+     heading row) and each group's items are then sorted A–Z (2026-12-09). Markup is exactly the hand-written
      markup's, so no style or behaviour changes. A page that does not load
      the data keeps its own markup. */
   function esc(s) {
@@ -78,7 +77,14 @@
     });
   }
 
+  /* Nested items are listed A–Z (designer, 2026-12-09), whatever order the data's
+     sections give them in. Pinned items still move to the top (initSubmenuPins). */
+  function byName(a, b) {
+    return String(a.name).localeCompare(String(b.name), 'en', { sensitivity: 'base', numeric: true });
+  }
+
   function groupHtml(name, icon, items) {
+    items = items.slice().sort(byName);
     return '<li>' +
       '<button class="cc-main-menu-item" aria-expanded="false">' +
         '<span class="cc-main-menu-item__icon"><i data-lucide="' + esc(icon) + '"></i></span>' +
@@ -291,29 +297,73 @@
     });
   }
 
+  /* Nested items are searched too (2026-12-09). A group stays visible when its
+     own label matches (all its items shown) OR when any nested item matches —
+     then only the matching items show and the group is expanded to reveal them,
+     so "articles" finds Content > Articles. Before, each row was tested on its
+     own label alone, which hid the Content row and with it the match inside.
+
+     The open/closed state each group had before the search began is saved on
+     the button and put back when the query is cleared, so a search does not
+     leave the accordion rearranged. */
+  function labelText(row) {
+    const labelEl = row.querySelector(
+      '.cc-main-menu-item__label,' +
+        ' .cc-menu__submenu-item-label,' +
+        ' .cc-menu__crm-btn__label,' +
+        ' .cc-menu__recent-item__label'
+    );
+    return ((labelEl ? labelEl.textContent : row.textContent) || '').toLowerCase();
+  }
+
+  function setGroupOpen(btn, submenu, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.classList.toggle('cc-main-menu-item--expanded', open);
+    submenu.hidden = !open;
+  }
+
   function filterPanel(panel, query) {
     const q = query.trim().toLowerCase();
-    const matchers = panel.querySelectorAll(
-      '.cc-menu__items > li,' +
-        ' .cc-menu__submenu > li,' +
-        ' .cc-menu__crm-btn,' +
-        ' .cc-menu__recent-item'
-    );
 
-    matchers.forEach((row) => {
+    // Top-level rows, with their nested items.
+    panel.querySelectorAll('.cc-menu__items > li').forEach((li) => {
+      const btn = li.querySelector(':scope > .cc-main-menu-item');
+      const submenu = li.querySelector(':scope > .cc-menu__submenu');
+      const children = submenu ? submenu.querySelectorAll(':scope > li') : [];
+
+      if (btn && submenu && q && !('ccSearchWasOpen' in btn.dataset)) {
+        btn.dataset.ccSearchWasOpen = btn.getAttribute('aria-expanded') === 'true' ? 'true' : 'false';
+      }
+
       if (!q) {
-        row.hidden = false;
+        li.hidden = false;
+        children.forEach((c) => { c.hidden = false; });
+        if (btn && submenu && 'ccSearchWasOpen' in btn.dataset) {
+          setGroupOpen(btn, submenu, btn.dataset.ccSearchWasOpen === 'true');
+          delete btn.dataset.ccSearchWasOpen;
+        }
         return;
       }
-      // Find the row's label text.
-      const labelEl = row.querySelector(
-        '.cc-main-menu-item__label,' +
-          ' .cc-menu__submenu-item-label,' +
-          ' .cc-menu__crm-btn__label,' +
-          ' .cc-menu__recent-item__label'
-      );
-      const text = (labelEl ? labelEl.textContent : row.textContent) || '';
-      row.hidden = !text.toLowerCase().includes(q);
+
+      const selfMatch = labelText(li.querySelector(':scope > .cc-main-menu-item') || li).includes(q);
+      let childMatches = 0;
+      children.forEach((c) => {
+        const hit = selfMatch || labelText(c).includes(q);
+        c.hidden = !hit;
+        if (hit && !selfMatch) childMatches++;
+      });
+
+      li.hidden = !selfMatch && childMatches === 0;
+      if (btn && submenu) {
+        // Reveal nested matches; a group matched by its own name keeps its pre-search state.
+        if (childMatches > 0) setGroupOpen(btn, submenu, true);
+        else setGroupOpen(btn, submenu, btn.dataset.ccSearchWasOpen === 'true');
+      }
+    });
+
+    // Other searchable rows (CRM buttons, recent items) match on their own label.
+    panel.querySelectorAll('.cc-menu__crm-btn, .cc-menu__recent-item').forEach((row) => {
+      row.hidden = q ? !labelText(row).includes(q) : false;
     });
   }
 
