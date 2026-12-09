@@ -169,6 +169,55 @@
   width: 100%;
 }
 
+/* Search + "Added" / "All filters" groups (designer, 2026-12-09). A code-first
+ * addition to Type=More Filters — Figma 3039:5637 draws the bare chip cloud.
+ * The card caps at the list types' 384px and only the body scrolls, so the
+ * search field stays in reach however long the catalogue is. */
+.filter-dropdowns--more {
+  max-height: var(--ao-size-7);          /* 384px — same cap as --list */
+}
+
+.filter-dropdowns__more-search {
+  flex-shrink: 0;
+}
+
+.filter-dropdowns__more-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ao-spacing-5);              /* 16px between groups */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-color: var(--ao-surface-secondary) transparent;
+  scrollbar-width: thin;
+}
+
+.filter-dropdowns__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ao-spacing-3);              /* 8px label → chips */
+}
+
+/* Same small label as Dropdown's "Saved views" (`.dropdown__label`). */
+.filter-dropdowns__group-label {
+  margin: 0;
+  font-family: var(--ao-font-body);
+  font-weight: var(--ao-font-regular);
+  font-size: var(--ao-font-fluid-xxs);   /* 12px */
+  line-height: var(--ao-leading-xs);
+  color: var(--ao-text-contrast);
+}
+
+/* `hidden` must win over the flex displays above and FilterItem's own. */
+.filter-dropdowns__group[hidden],
+.filter-dropdowns--more .filter-item[hidden] {
+  display: none;
+}
+
+.filter-dropdowns__more-body .filter-dropdowns__empty {
+  margin: 0;
+}
+
 /* ── Apply button (full-width primary Button) ─────────── */
 .filter-dropdowns__apply.btn {
   width: 100%;
