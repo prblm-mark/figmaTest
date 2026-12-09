@@ -113,9 +113,15 @@
  * Also why the dropdown must not truncate rather than merely preferring not to: its text sits in a
  * flex box, so `text-overflow` cannot reach it (same trap as the links, see `__item` above) and it
  * would clip FLUSH rather than ellipsis. If a zone name ever needs truncating, wrap its text in a
- * span at that point. */
+ * span at that point.
+ *
+ * `overflow: visible` (2026-12-08): the `overflow: hidden` every crumb carries for its ellipsis
+ * also clipped the dropdown's own PANEL, which is positioned inside this `<li>` — the zone menu
+ * opened (`is-open`, `aria-expanded="true"`, panel `display: flex`) but painted nothing below the
+ * 24px crumb, so it looked dead. This crumb never truncates, so it never needs the clip. */
 .breadcrumb__item:has(.breadcrumb__dropdown) {
   flex-shrink: 0;
+  overflow: visible;
 }
 
 /* Icons inside a crumb hold their size — the home glyph and the dropdown chevron both carry
