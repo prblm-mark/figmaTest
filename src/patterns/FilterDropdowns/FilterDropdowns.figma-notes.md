@@ -150,6 +150,28 @@ the placeholder became that value and clearing put it straight back. The
 attribute is the placeholder; the text is the state.
 
 
+## More Filters: search + "Added" first (code-first, 2026-12-09)
+
+Not in Figma yet: `3039:5637` draws the bare chip cloud. On the CC listings
+(Orders, Articles, Media Items) the card now has:
+
+- a **search field** at the top (`.filter-dropdowns__more-search`, focused on
+  open). Typing narrows the chips by name. **Enter** adds the first match not
+  yet on the bar, and never removes one. **Esc** clears a search before it
+  closes the panel. With no matches it shows `.filter-dropdowns__empty`.
+- two **groups** (`.filter-dropdowns__group` + `.filter-dropdowns__group-label`,
+  the same small label as Dropdown's "Saved views"): **Added** (filters on the
+  bar) first, then **All filters**, each A–Z. The Added group hides when it is
+  empty.
+- **regrouping on open only.** A chip toggled while the panel is open stays
+  where it is, so the next chip never slides under the pointer.
+- a **384px cap** (`--ao-size-7`, the same as `--list`). Only
+  `.filter-dropdowns__more-body` scrolls, so the search stays in reach. The
+  card keeps the width it opened at while you search.
+
+Markup is built by `ListingScreen.js` (`'more-filters'` panel); the behaviour
+lives there too.
+
 ## Type=More Filters is the one type that is not a fixed 320
 
 `.filter-dropdowns--more` sizes to its contents between a floor and a ceiling

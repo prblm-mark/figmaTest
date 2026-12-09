@@ -601,8 +601,30 @@
             '<span class="filter-item__name">' + esc(o.name) + '</span>' +
           '</button></div>';
       }).join('');
+      /* Search + two groups (designer, 2026-12-09): nearly fifty facets in one
+         cloud was a list you had to read end to end to find a name, and the
+         ones already on the bar were scattered through it. The chips are all
+         rendered into "All filters" here; `groupMoreFilters` moves the added
+         ones to the front each time the panel OPENS — never while it is open,
+         or the chip just clicked would jump away and the next one slide under
+         the pointer. */
       return '<div class="filter-dropdowns filter-dropdowns--more">' +
-        '<div class="filter-dropdowns__facets">' + chips + '</div></div>';
+        '<div class="input filter-dropdowns__more-search"><div class="input__wrap">' +
+          '<i data-lucide="search" class="input__icon" aria-hidden="true"></i>' +
+          '<input class="input__control" type="search" placeholder="Search filters"' +
+            ' aria-label="Search filters" data-more-filters-search>' +
+        '</div></div>' +
+        '<div class="filter-dropdowns__more-body">' +
+          '<div class="filter-dropdowns__group" data-more-filters-group="added" hidden>' +
+            '<p class="filter-dropdowns__group-label">Added</p>' +
+            '<div class="filter-dropdowns__facets"></div>' +
+          '</div>' +
+          '<div class="filter-dropdowns__group" data-more-filters-group="all">' +
+            '<p class="filter-dropdowns__group-label">All filters</p>' +
+            '<div class="filter-dropdowns__facets">' + chips + '</div>' +
+          '</div>' +
+          '<p class="filter-dropdowns__empty" data-more-filters-empty hidden></p>' +
+        '</div></div>';
     }
   };
 
@@ -2639,6 +2661,97 @@
         window.lucide.createIcons();
       }
     }
+
+    /* ── Add Filters: search + "Added first" ──────────────────
+       Regrouped on OPEN only (see the 'more-filters' builder). Capture phase,
+       so the groups are in place before FilterBar shows and measures the panel. */
+    function moreCard() {
+      var host = document.querySelector('[data-listing-filters]');
+      return host && host.querySelector('.filter-bar__chip--add .filter-dropdowns--more');
+    }
+
+    function groupMoreFilters(card) {
+      var added = card.querySelector('[data-more-filters-group="added"] .filter-dropdowns__facets');
+      var all = card.querySelector('[data-more-filters-group="all"] .filter-dropdowns__facets');
+      var chips = Array.prototype.slice.call(card.querySelectorAll('.filter-dropdowns__facets > .filter-item'));
+      chips.sort(function (a, b) {
+        return a.getAttribute('data-filter-name').localeCompare(b.getAttribute('data-filter-name'));
+      });
+      chips.forEach(function (c) {
+        (c.classList.contains('filter-item--added') ? added : all).appendChild(c);
+      });
+    }
+
+    function searchMoreFilters(card) {
+      var input = card.querySelector('[data-more-filters-search]');
+      var q = input.value.trim().toLowerCase();
+      var any = false;
+      card.querySelectorAll('.filter-dropdowns__facets > .filter-item').forEach(function (c) {
+        c.hidden = !!q && c.getAttribute('data-filter-name').toLowerCase().indexOf(q) === -1;
+      });
+      /* A group shows when it still has a chip on screen. Measured, not
+         counted: base facets are also hidden by CSS outside an empty view. */
+      card.querySelectorAll('[data-more-filters-group]').forEach(function (g) {
+        var visible = Array.prototype.some.call(g.querySelectorAll('.filter-item'), function (c) {
+          return !c.hidden && getComputedStyle(c).display !== 'none';
+        });
+        g.hidden = !visible;
+        if (visible) any = true;
+      });
+      var empty = card.querySelector('[data-more-filters-empty]');
+      empty.hidden = any;
+      if (!any) empty.textContent = q ? 'No filters match \u2018' + input.value.trim() + '\u2019' : 'No filters';
+    }
+
+    document.addEventListener('filter-item:toggle', function (e) {
+      if (!e.detail || !e.detail.open) return;
+      if (!e.target.closest || !e.target.closest('.filter-bar__add')) return;
+      if (e.target.closest('.filter-bar__panel')) return;
+      var card = moreCard();
+      if (!card) return;
+      card.querySelector('[data-more-filters-search]').value = '';
+      card.style.inlineSize = '';
+      groupMoreFilters(card);
+      /* After FilterBar has un-hidden the panel: visibility is measured, and
+         focus cannot land in a hidden field. */
+      setTimeout(function () {
+        searchMoreFilters(card);
+        /* Hold the width it opened at, so narrowing the list does not shrink
+           the card under the pointer (it is placed from its opening width). */
+        card.style.inlineSize = card.getBoundingClientRect().width + 'px';
+        var input = card.querySelector('[data-more-filters-search]');
+        if (input) input.focus({ preventScroll: true });
+      }, 0);
+    }, true);
+
+    document.addEventListener('input', function (e) {
+      if (!e.target.matches || !e.target.matches('[data-more-filters-search]')) return;
+      searchMoreFilters(e.target.closest('.filter-dropdowns--more'));
+    });
+
+    /* Capture phase: FilterBar closes every panel from a document-level
+       Escape listener, and only a capture listener runs ahead of it. */
+    document.addEventListener('keydown', function (e) {
+      if (!e.target.matches || !e.target.matches('[data-more-filters-search]')) return;
+      var card = e.target.closest('.filter-dropdowns--more');
+      /* Esc clears a search before it closes the panel. FilterBar closes on a
+         document-level Escape, so stopping it here keeps the panel open. */
+      if (e.key === 'Escape' && e.target.value) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.target.value = '';
+        searchMoreFilters(card);
+      }
+      /* Enter ADDS the first match not yet on the bar — never removes one. */
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        var first = Array.prototype.filter.call(card.querySelectorAll('.filter-item:not(.filter-item--added)'), function (c) {
+          return !c.hidden && getComputedStyle(c).display !== 'none';
+        })[0];
+        var trigger = first && first.querySelector('.filter-item__trigger');
+        if (trigger) trigger.click();
+      }
+    }, true);
 
     function isBase(name) {
       return config.baseFilters.some(function (f) { return f.name === name; });
