@@ -129,7 +129,7 @@
     if (!crm) return;
     var btns = (crm.quickAdd || []).map(function (name) {
       return '<button class="cc-menu__crm-btn" type="button"><span class="cc-menu__crm-btn__label">' + esc(name) + '</span>' +
-        '<span class="cc-menu__crm-btn__icon"><i data-lucide="square-plus"></i></span></button>';
+        '<span class="cc-menu__crm-btn__icon"><i data-lucide="plus"></i></span></button>';
     }).join('');
     var recent = (crm.recent || []).map(function (label) {
       return '<button class="cc-menu__recent-item" type="button"><span class="cc-menu__recent-item__label">' + esc(label) + '</span>' +

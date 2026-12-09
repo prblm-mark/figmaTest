@@ -314,7 +314,11 @@
   align-items: center;
   gap: var(--ao-spacing-3);
   width: 100%;
-  padding: var(--ao-spacing-2) var(--ao-spacing-3);   /* 6 / 8 — gives the hover bg presence */
+  /* Same height as the main menu / Analysis top-level rows (MainMenuItem: min-height 40,
+     8px block padding) — designer, 2026-12-09; Figma drew these shorter (6px padding).
+     Inline padding unchanged. */
+  min-height: var(--ao-spacing-8);                /* 40 */
+  padding: var(--ao-spacing-3) var(--ao-spacing-3);   /* 8 / 8 */
   border: 0;
   background: transparent;
   border-radius: var(--ao-radius-md);
