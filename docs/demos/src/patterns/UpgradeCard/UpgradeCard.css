@@ -55,14 +55,20 @@
 /* ── Case-B contextual override: Update button is green ── */
 /* Scoped to UpgradeCard only — the base Button stays primary blue.    */
 
+/* The label colour is part of the override too (2026-12-09). Figma binds it to
+   `--ao-text-invert` (white in both themes). Without it the label fell back to
+   `--ao-btn-primary-text`, which is near-black in dark mode (made for the bright
+   teal primary), so the green button read dark text on green. */
 .upgrade-card .btn--primary {
   background-color: var(--ao-surface-success);
   border-color: transparent;
+  color: var(--ao-text-invert);
 }
 
 .upgrade-card .btn--primary:hover,
 .upgrade-card .btn--primary:focus-visible {
   background-color: var(--ao-surface-success);
+  color: var(--ao-text-invert);
   filter: brightness(1.05);
 }
 
