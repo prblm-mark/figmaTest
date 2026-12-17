@@ -8,6 +8,9 @@
    end level with the left; if the left is ever shorter its last card grows instead. */
 .cc-marketing__col { display: flex; flex-direction: column; gap: inherit; min-inline-size: 0; }
 .cc-marketing__col > :last-child, .cc-marketing__grow { flex: 1 1 auto; }
+/* A moved or hidden card (MarketingDashboard.js) ends the level match: each column keeps its own height. */
+.cc-marketing__layout--custom > .cc-marketing__col { align-self: start; }
+.cc-marketing__layout--custom > .cc-marketing__col > * { flex: none; }
 
 .cc-marketing__rule { inline-size: 100%; block-size: 1px; margin: 0; border: 0; background-color: var(--ao-border-secondary); }
 .cc-marketing .cc-live__card-head { align-items: flex-start; }
@@ -82,6 +85,17 @@
 .cc-marketing__pages .table td.cc-marketing__path { white-space: normal; overflow-wrap: break-word; font-weight: var(--ao-font-medium); }
 .cc-marketing__share { font-weight: var(--ao-font-regular); color: var(--ao-text-contrast); }
 
+/* ── Reorderable cards (2026-12-17) — as the record sidebar's FactPanels: the head is the drag area,
+   a grab cursor and nothing added to the layout. Controls in the head keep their own cursor. ── */
+.cc-marketing__card--sortable > .cc-live__card-head { cursor: grab; }
+.cc-marketing__card--dragging, .cc-marketing__card--dragging > .cc-live__card-head { cursor: grabbing; }
+.cc-marketing__card--dragging { opacity: 0.5; }
+
+/* A card's period button and its actions menu, side by side at the end of the head. */
+.cc-marketing__head-actions { display: flex; flex: none; align-items: center; gap: var(--ao-spacing-2); }
+.cc-marketing-menu { flex: none; }
+.cc-marketing-menu .dropdown__panel { inset-inline: auto 0; }
+
 /* ── Narrow page column (the docked menu counts, so cs-page rather than the window) ── */
 @container cs-page (max-width: 1023px) {
   .cc-marketing__layout { grid-template-columns: minmax(0, 1fr); }
@@ -93,6 +107,7 @@
   /* The period button drops under the title instead of squeezing it. */
   .cc-marketing .cc-live__card-head:has([data-period-label]) { flex-direction: column; }
   .cc-live__card-head .cc-marketing-period:has([data-period-label]) .dropdown__panel { inset-inline: 0 auto; }
+  .cc-marketing .cc-live__card-head:has([data-period-label]) .cc-marketing__head-actions { align-self: stretch; justify-content: space-between; }
   .cc-marketing__prompts .action-card__title { white-space: normal; }
   .cc-marketing__pages .datatables__toolbar, .cc-marketing__pages .datatables__footer { flex-wrap: wrap; }
   .cc-marketing__pages .cc-marketing__page-far { display: none; }

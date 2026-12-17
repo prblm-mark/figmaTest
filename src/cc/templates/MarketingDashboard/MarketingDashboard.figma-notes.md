@@ -56,10 +56,31 @@ Two separate columns. The right one is shorter, so its ring and half ring grow u
 Below 1023 (`cs-page`) it is one column. Below 767 the trend charts stack. Below 479 the period button sits
 under the card title. Tables drop columns into the kebab row as they narrow.
 
+## Reorderable cards (designer, 2026-12-17; code-first)
+
+The seven cards in the two columns can be dragged by their heads into either column, as the record
+sidebar's FactPanels are. Overview and Top pages stay full width at the top and bottom. Controls in a
+head never start a drag. On pointer devices the head gets a grab cursor (`.cc-marketing__card--sortable`)
+and the card being dragged is at half opacity (`.cc-marketing__card--dragging`); nothing is added to the
+layout. Keyboard: the head is focusable; up and down move the card in its column, left and right move
+it to the other column, and a live region says where it went. The order is saved per viewer
+(localStorage `cc-marketing-dashboard-order`).
+
+Every card, Overview and Top pages included, has **Hide card** in its actions menu: the ellipsis menu
+Website traffic already had, and a menu in the same form (tertiary sm icon button + Dropdown) added by the
+script to the others, next to the period button (`.cc-marketing__head-actions`, gap `--ao-spacing-2`, no
+source: first used here) or in Top pages' table toolbar. Hidden cards are saved per viewer
+(`cc-marketing-dashboard-hidden`), and focus goes to the header kebab. **Reset layout** in the header kebab
+restores the default order and shows every card.
+
+The columns end level only in the default layout. Once a card is moved or hidden the layout gets
+`.cc-marketing__layout--custom` and each column keeps its own height: with Sessions by countries hidden,
+the growing Referrers ring otherwise filled a 700px gap.
+
 ## Token Gaps
 
 None in CSS. Tooltip padding and radius inside the chart canvas are copied from `LiveDashboard.js`.
 
 ## Backend (`TODO(backend:MarketingDashboard)`)
 
-`marketing-data`, `marketing-period`, `marketing-paging`, `marketing-reports`, `marketing-widget`: see `HANDOVER.md`.
+`marketing-data`, `marketing-period`, `marketing-paging`, `marketing-reports`, `marketing-widget`, `marketing-card-order`: see `HANDOVER.md`.
