@@ -1,0 +1,55 @@
+/* SplitBar pattern (code-first, 2026-12-17; no Figma node yet) — one whole split into parts. Each part's label sits over its own
+ * segment, so no legend is needed. Set --split-bar-share (a number) on every part. */
+.split-bar { container: split-bar / inline-size; }
+.split-bar__parts { display: flex; gap: var(--ao-spacing-0-5); margin: 0; padding: 0; list-style: none; }
+.split-bar__part {
+  display: flex;
+  flex: var(--split-bar-share) 1 0;
+  flex-direction: column;
+  gap: var(--ao-spacing-1);
+  min-inline-size: 0;
+}
+.split-bar__label {
+  display: flex;
+  align-items: center;
+  gap: var(--ao-spacing-2);
+  font-family: var(--ao-font-title);
+  font-size: var(--ao-font-fixed-xs);
+  font-weight: var(--ao-font-medium);
+  line-height: var(--ao-leading-sm);
+  color: var(--ao-text-primary);
+}
+.split-bar__label svg,
+.split-bar__label [data-lucide] {
+  flex: none;
+  inline-size: var(--ao-icon-size-sm);
+  block-size: var(--ao-icon-size-sm);
+  color: var(--ao-icon-secondary);
+}
+.split-bar__value {
+  font-family: var(--ao-font-title);
+  font-size: var(--ao-font-fixed-xl);
+  font-weight: var(--ao-font-bold);
+  line-height: var(--ao-leading-lg);
+  color: var(--ao-text-primary);
+}
+.split-bar__note {
+  padding-block-end: var(--ao-spacing-3);
+  font-family: var(--ao-font-title);
+  font-size: var(--ao-font-fixed-xxs);
+  line-height: var(--ao-leading-xs);
+  color: var(--ao-text-contrast);
+}
+.split-bar__segment {
+  block-size: var(--ao-spacing-5);
+  margin-block-start: auto;  /* stays level when a narrow part's note wraps */
+  background-color: var(--split-bar-colour);
+}
+.split-bar__part:first-child .split-bar__segment { border-start-start-radius: var(--ao-radius-sm); border-end-start-radius: var(--ao-radius-sm); }
+.split-bar__part:last-child .split-bar__segment { border-start-end-radius: var(--ao-radius-sm); border-end-end-radius: var(--ao-radius-sm); }
+/* Narrow: the smallest segment can no longer hold its label; tighten the type before it clips. */
+@container split-bar (max-width: 479px) {
+  .split-bar__value { font-size: var(--ao-font-fixed-md); line-height: var(--ao-leading-md); }
+  .split-bar__label { font-size: var(--ao-font-fixed-xxs); gap: var(--ao-spacing-1); }
+  .split-bar__label svg, .split-bar__label [data-lucide] { display: none; }
+}

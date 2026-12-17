@@ -2150,6 +2150,47 @@
      "needs": "Breakpoint list from the profile, including custom widths"
     }
    ]
+  },
+  "MarketingDashboard": {
+   "file": "src/cc/templates/MarketingDashboard/ (MarketingDashboard.html + .css / .js, marketing-dashboard-data.js)",
+   "note": "Marketing dashboard on the Control Centre shell. Front end only.",
+   "items": [
+    {
+     "id": "marketing-data",
+     "category": "needs-backend",
+     "element": "All cards",
+     "current": "marketing-dashboard-data.js: every figure is mock",
+     "needs": "One analytics summary call per card: value, change and whether the change is welcome"
+    },
+    {
+     "id": "marketing-period",
+     "category": "needs-backend",
+     "element": "Period pickers",
+     "current": "The label changes, the figures do not",
+     "needs": "Refetch the card for a preset or custom from / to"
+    },
+    {
+     "id": "marketing-paging",
+     "category": "needs-backend",
+     "element": "Top pages table",
+     "current": "One page of mock rows; Refresh and the page buttons do nothing",
+     "needs": "Server paging, sorting and refresh"
+    },
+    {
+     "id": "marketing-reports",
+     "category": "needs-backend",
+     "element": "View full report / Users report links",
+     "current": "Go nowhere",
+     "needs": "The route of each report"
+    },
+    {
+     "id": "marketing-widget",
+     "category": "needs-backend",
+     "element": "Website traffic menu: Edit widget, Add to repository",
+     "current": "Do nothing",
+     "needs": "Wire to the existing Control actions (Mark confirmed both exist, 2026-12-17)"
+    }
+   ]
   }
  }
 }

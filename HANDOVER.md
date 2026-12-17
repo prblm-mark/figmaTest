@@ -704,3 +704,16 @@ build — a render from the record payload. Markers: `grep -rn "TODO(backend:Rec
 Documentation + in-code flags **only** — no backend code, framework migration, or API
 implementation is included. The repo intentionally stays front-end-only; this handover defines
 the contract for wiring it to a backend.
+
+## MarketingDashboard
+
+`src/cc/templates/MarketingDashboard/MarketingDashboard.html`. Mock throughout; find the markers with
+`grep -rn "TODO(backend:MarketingDashboard)" src/cc/`.
+
+| ID | Element | Needs |
+|---|---|---|
+| `marketing-data` | All cards | One analytics summary call per card |
+| `marketing-period` | Period pickers | Refetch the card for the chosen period |
+| `marketing-paging` | Top pages table | Server paging, sorting and refresh |
+| `marketing-reports` | View full report / Users report links | The route of each report |
+| `marketing-widget` | Website traffic menu: Edit widget, Add to repository | Wire to the existing Control actions (both exist) |

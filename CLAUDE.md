@@ -196,6 +196,13 @@ The full workflow lives in `/build-component` (mandatory — see §0). For ad-ho
 without an edit: `get_design_context` → `get_variable_defs` → map to `--ao-*` via
 `docs/tokens-reference.md`. Never inline styles; never hardcode values (see §7).
 
+### Layout benchmark: Flowbite Application UI
+
+Reference for new charts, dashboard and listing layouts: <https://flowbite.com/application-ui/preview/>
+
+Aim for its clean, compact feel (inline controls, few visible labels, compact KPI tiles and meta
+lines). Build it with our own components and `--ao-*` tokens, never Flowbite's classes.
+
 ---
 
 ## 6. Code Connect

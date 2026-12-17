@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../components/dark-mode-toggle.js"></script>
+  <title>GeoMap — Affino Design System</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../components/Button/Button.css">
+  <link rel="stylesheet" href="../../components/Tooltip/Tooltip.css">
+  <link rel="stylesheet" href="GeoMap.css">
+  <style>
+    body { margin: 0; padding: var(--ao-spacing-7); background: var(--ao-surface-secondary); color: var(--ao-text-primary); font-family: var(--ao-font-body); min-height: 100vh; }
+    .demo-section { margin-block-end: var(--ao-spacing-7); }
+    .demo-section h2 { margin: 0 0 var(--ao-spacing-4); font-family: var(--ao-font-title); font-size: var(--ao-font-fixed-sm); font-weight: var(--ao-font-semibold); }
+    .demo-card { display: flex; flex-direction: column; gap: var(--ao-spacing-5); padding: var(--ao-spacing-6); background: var(--ao-surface-primary); border: 1px solid var(--ao-border-card); border-radius: var(--ao-radius-md); }
+    .demo-card--half { max-inline-size: var(--ao-size-10); }
+    .demo-card--narrow { max-inline-size: var(--ao-size-6); }
+  </style>
+</head>
+<body>
+  <section class="demo-section"><h2>Zoom with the buttons; drag, click or use the arrow keys to move when zoomed</h2><div class="demo-card">
+  <div class="geo-map" data-demo>
+    <svg class="geo-map__svg" role="img" aria-label="World map shaded by visitors"></svg>
+    <div class="geo-map__zoom"><button type="button" class="btn btn--secondary btn--sm btn--icon" data-zoom="in" aria-label="Zoom in"><i data-lucide="plus" aria-hidden="true"></i></button><button type="button" class="btn btn--secondary btn--sm btn--icon" data-zoom="out" aria-label="Zoom out"><i data-lucide="minus" aria-hidden="true"></i></button></div>
+  </div>
+  </div></section>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="../../utils/pointer-tip.js"></script>
+  <script src="world-map-data.js"></script>
+  <script src="GeoMap.js"></script>
+  <script>GeoMap.render(document.querySelector('[data-demo]'), { data: { US: 345756, GB: 234233, FR: 200400, AU: 160283, DE: 134935, CA: 121480, IN: 108912, BR: 71205 }, format: function (v) { return v.toLocaleString('en-GB') + ' visitors'; } });</script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

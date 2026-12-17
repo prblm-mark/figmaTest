@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../components/dark-mode-toggle.js"></script>
+  <title>Heatmap — Affino Design System</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../components/Tooltip/Tooltip.css">
+  <link rel="stylesheet" href="Heatmap.css">
+  <style>
+    body { margin: 0; padding: var(--ao-spacing-7); background: var(--ao-surface-secondary); color: var(--ao-text-primary); font-family: var(--ao-font-body); min-height: 100vh; }
+    .demo-section { margin-block-end: var(--ao-spacing-7); }
+    .demo-section h2 { margin: 0 0 var(--ao-spacing-4); font-family: var(--ao-font-title); font-size: var(--ao-font-fixed-sm); font-weight: var(--ao-font-semibold); }
+    .demo-card { display: flex; flex-direction: column; gap: var(--ao-spacing-5); padding: var(--ao-spacing-6); background: var(--ao-surface-primary); border: 1px solid var(--ao-border-card); border-radius: var(--ao-radius-md); }
+    .demo-card--half { max-inline-size: var(--ao-size-10); }
+    .demo-card--narrow { max-inline-size: var(--ao-size-6); }
+  </style>
+</head>
+<body>
+  <section class="demo-section"><h2>Default</h2><div class="demo-card">
+  <div class="heatmap-card"><div class="heatmap" aria-label="Users by day and hour" data-demo></div></div>
+  <span class="heatmap-key"><span>Fewer</span><span class="heatmap-key__ramp" aria-hidden="true"></span><span>More users</span></span>
+  </div></section>
+  <section class="demo-section"><h2>Narrow (under 560px): every other column label</h2><div class="demo-card demo-card--narrow">
+  <div class="heatmap-card"><div class="heatmap" aria-label="Users by day and hour, narrow" data-demo></div></div>
+  <span class="heatmap-key"><span>Fewer</span><span class="heatmap-key__ramp" aria-hidden="true"></span><span>More users</span></span>
+  </div></section>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="../../utils/pointer-tip.js"></script>
+  <script src="Heatmap.js"></script>
+  <script>
+    document.querySelectorAll('[data-demo]').forEach(function (el) {
+      Heatmap.render(el, { rowHeading: 'Day', columns: ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00'], rows: [
+        { label: 'Mon', values: [412, 590, 566, 110, 980, 205, 330, 214] }, { label: 'Tue', values: [300, 40, 668, 790, 46, 72, 172, 486] },
+        { label: 'Wed', values: [36, 540, 52, 618, 148, 470, 96, 372] }, { label: 'Thu', values: [640, 590, 892, 220, 184, 258, 548, 150] },
+        { label: 'Fri', values: [142, 720, 404, 532, 918, 300, 352, 846] }] });
+    });
+  </script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
