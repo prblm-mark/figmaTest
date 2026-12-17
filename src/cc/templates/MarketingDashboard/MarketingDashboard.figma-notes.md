@@ -73,8 +73,10 @@ Every card, Overview and Top pages included, has **Hide card** in its actions me
 Website traffic already had, and a menu in the same form (tertiary sm icon button + Dropdown) added by the
 script to the others, next to the period button (`.cc-marketing__head-actions`, gap `--ao-spacing-2`, no
 source: first used here) or in Top pages' table toolbar. Hidden cards are saved per viewer
-(`cc-marketing-dashboard-hidden`), and focus goes to the header kebab. **Reset layout** in the header kebab
-restores the default order and shows every card.
+(`cc-marketing-dashboard-hidden`), and focus goes to the header kebab. The header kebab lists the hidden
+cards under a **Hidden cards** label (`.dropdown__label`, a group of DropdownItem sm with an eye icon, then a
+`.dropdown__divider`), in page order; choosing one shows that card, scrolls it into view and focuses its
+head. **Reset layout** restores the default order and shows every card.
 
 The columns end level only in the default layout. Once a card is moved or hidden the layout gets
 `.cc-marketing__layout--custom` and each column keeps its own height: with Sessions by countries hidden,

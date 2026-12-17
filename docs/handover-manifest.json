@@ -2193,7 +2193,7 @@
     {
      "id": "marketing-card-order",
      "category": "needs-backend",
-     "element": "Card order in the two columns (drag a card by its head, or arrow keys), Hide card in each card's actions menu, and Reset layout in the header kebab",
+     "element": "Card order in the two columns (drag a card by its head, or arrow keys), Hide card in each card's actions menu, and in the header kebab each hidden card to show again plus Reset layout",
      "current": "The order and the hidden cards are kept in localStorage (cc-marketing-dashboard-order, cc-marketing-dashboard-hidden) per browser; Reset layout clears both and shows every card",
      "needs": "Save per user { dashboard: 'marketing', full: [cardId | 'columns'…], columns: [[cardId…], [cardId…]], hidden: [cardId…] } (full = the row order of Overview, Top pages and the two-column block) and render the cards with it; unknown or new cards keep their default column and show"
     }

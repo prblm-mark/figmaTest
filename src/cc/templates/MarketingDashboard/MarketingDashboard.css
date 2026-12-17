@@ -96,6 +96,9 @@
 .cc-marketing-menu { flex: none; }
 .cc-marketing-menu .dropdown__panel { inset-inline: auto 0; }
 
+/* Hidden cards in the header kebab: the label, list and divider sit in the panel's own column. */
+.cc-marketing-hidden-cards { display: contents; }
+
 /* ── Narrow page column (the docked menu counts, so cs-page rather than the window) ── */
 @container cs-page (max-width: 1023px) {
   .cc-marketing__layout { grid-template-columns: minmax(0, 1fr); }
