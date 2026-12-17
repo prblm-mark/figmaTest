@@ -242,8 +242,8 @@
    * on a full-width card ↑ / ↓ move it one row.
    * Pointer devices only, as the sidebar; a saved order still applies on touch.
    * Every card, the full-width two included, has Hide card in its actions menu (the ellipsis
-   * Website traffic already had; the others get one). Reset layout in the header kebab puts the
-   * default order back and shows every hidden card.
+   * Website traffic already had; the others get one). The header kebab lists the hidden cards to
+   * show one at a time, and Reset layout puts the default order back and shows them all.
    * TODO(backend:MarketingDashboard) marketing-card-order: order and hidden cards live in localStorage
    *   for the demo → save per user { dashboard: 'marketing', full: [cardId | 'columns'…],
    *   columns: [[cardId…], [cardId…]], hidden: [cardId…] } and render with it server-side. Unknown / new cards keep their default
@@ -305,7 +305,22 @@
     /* The columns end level only in the default layout, where the right column's ring and half ring
        grow to fill. Once cards move or hide, the gap can be a whole card tall and a growing chart
        balloons to fill it, so a changed layout lets each column end at its own height. */
+    /* The header kebab lists each hidden card, in page order, so one can come back on its own. */
+    var hiddenBox = document.querySelector('[data-hidden-cards]');
+    var hiddenList = hiddenBox && hiddenBox.querySelector('[data-hidden-list]');
+    var renderHidden = function () {
+      if (!hiddenList) return;
+      var hidden = slice(page.querySelectorAll('[aria-labelledby]')).filter(function (c) { return allCards.indexOf(c) >= 0 && c.hidden; });
+      hiddenList.innerHTML = hidden.map(function (c) {
+        var t = esc(titleOf(c));
+        return '<li role="none"><button type="button" class="dropdown-item dropdown-item--sm" role="menuitem" data-card-show="' + esc(idOf(c)) +
+          '" aria-label="Show ' + t + '">' + icon('eye') + '<span data-text="' + t + '">' + t + '</span></button></li>';
+      }).join('');
+      hiddenBox.hidden = !hidden.length;
+      icons();
+    };
     var sync = function () {
+      renderHidden();
       var moved = JSON.stringify(cols.map(function (col) { return cardsIn(col).map(idOf); })) !== JSON.stringify(defaults) ||
         JSON.stringify(fullOrder()) !== JSON.stringify(defaultFull);
       var hidden = allCards.some(function (c) { return c.hidden; });
@@ -370,6 +385,19 @@
       saveHidden();
       announce.textContent = titleOf(card) + ' hidden. Reset layout, in More actions, shows it again.';
       if (kebab) kebab.focus();
+    });
+
+    if (hiddenList) hiddenList.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-card-show]');
+      if (!btn) return;
+      var card = allCards.filter(function (c) { return idOf(c) === btn.getAttribute('data-card-show'); })[0];
+      if (!card) return;
+      card.hidden = false;
+      saveHidden();
+      announce.textContent = titleOf(card) + ' shown';
+      card.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' });
+      var grip = card.querySelector('[data-card-grip]');
+      if (grip) grip.focus({ preventScroll: true });
     });
 
     document.querySelector('[data-marketing-reset]').addEventListener('click', function () {

@@ -453,6 +453,12 @@
           <div class="cc-header__actions"><div class="dropdown">
             <button class="cc-header__kebab dropdown__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="More actions"><i data-lucide="ellipsis-vertical" aria-hidden="true"></i></button>
             <div class="dropdown__panel" role="menu" aria-label="More actions">
+              <!-- Hidden cards, one item each (filled by MarketingDashboard.js; hidden while none are). -->
+              <div class="cc-marketing-hidden-cards" data-hidden-cards hidden>
+                <p class="dropdown__label" id="cc-marketing-hidden-label">Hidden cards</p>
+                <ul class="dropdown__list" role="group" aria-labelledby="cc-marketing-hidden-label" data-hidden-list></ul>
+                <hr class="dropdown__divider">
+              </div>
               <ul class="dropdown__list"><li role="none"><button type="button" class="dropdown-item dropdown-item--sm" role="menuitem" data-marketing-reset><i data-lucide="rotate-ccw" aria-hidden="true"></i><span data-text="Reset layout">Reset layout</span></button></li></ul>
             </div>
           </div></div>
