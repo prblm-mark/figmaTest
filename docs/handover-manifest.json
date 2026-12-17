@@ -2189,6 +2189,13 @@
      "element": "Website traffic menu: Edit widget, Add to repository",
      "current": "Do nothing",
      "needs": "Wire to the existing Control actions (Mark confirmed both exist, 2026-12-17)"
+    },
+    {
+     "id": "marketing-card-order",
+     "category": "needs-backend",
+     "element": "Card order in the two columns (drag a card by its head, or arrow keys), Hide card in each card's actions menu, and Reset layout in the header kebab",
+     "current": "The order and the hidden cards are kept in localStorage (cc-marketing-dashboard-order, cc-marketing-dashboard-hidden) per browser; Reset layout clears both and shows every card",
+     "needs": "Save per user { dashboard: 'marketing', columns: [[cardId…], [cardId…]], hidden: [cardId…] } and render the cards with it; unknown or new cards keep their default column and show"
     }
    ]
   }

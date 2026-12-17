@@ -234,5 +234,196 @@
     a.download = dl.dataset.download + '.csv'; a.click(); URL.revokeObjectURL(a.href);
   });
 
+  /* ── Card order and hiding (designer, 2026-12-17; code-first, after the record sidebar's FactPanels) ──
+   * The cards in the two columns can be dragged by their heads into either column; Overview and
+   * Top pages stay full width at the top and bottom. Controls in a head never start a drag.
+   * Keyboard: the head is focusable; ↑ / ↓ move the card in its column, ← / → to the other column.
+   * Pointer devices only, as the sidebar; a saved order still applies on touch.
+   * Every card, the full-width two included, has Hide card in its actions menu (the ellipsis
+   * Website traffic already had; the others get one). Reset layout in the header kebab puts the
+   * default order back and shows every hidden card.
+   * TODO(backend:MarketingDashboard) marketing-card-order: order and hidden cards live in localStorage
+   *   for the demo → save per user { dashboard: 'marketing', columns: [[cardId…], [cardId…]],
+   *   hidden: [cardId…] } and render with it server-side. Unknown / new cards keep their default
+   *   column and show. */
+  var layout = $('.cc-marketing__layout');
+  var cols = layout ? Array.prototype.slice.call(layout.querySelectorAll(':scope > .cc-marketing__col')) : [];
+  if (cols.length) {
+    var ORDER_KEY = 'cc-marketing-dashboard-order';
+    var HIDDEN_KEY = 'cc-marketing-dashboard-hidden';
+    var CARD = ':scope > .cc-live__card';
+    var CONTROLS = 'button, a, input, select, textarea, label, .dropdown, .cc-marketing-tip';
+    var slice = function (l) { return Array.prototype.slice.call(l); };
+    var cardsIn = function (col) { return slice(col.querySelectorAll(CARD)); };
+    var shownIn = function (col) { return cardsIn(col).filter(function (c) { return !c.hidden; }); };
+    var idOf = function (c) { return c.getAttribute('aria-labelledby'); };
+    var titleOf = function (c) { var h = document.getElementById(idOf(c)); return h ? h.textContent : 'Card'; };
+    var defaults = cols.map(function (col) { return cardsIn(col).map(idOf); });
+    var byId = {};
+    cols.forEach(function (col) { cardsIn(col).forEach(function (c) { byId[idOf(c)] = c; }); });
+    // Every card that can be hidden: the column cards plus the full-width Overview and Top pages.
+    var allCards = slice(layout.querySelectorAll(':scope > [aria-labelledby]')).concat(Object.keys(byId).map(function (id) { return byId[id]; }));
+
+    var apply = function (order) {
+      var placed = {};
+      order.forEach(function (ids, i) {
+        if (!cols[i] || !Array.isArray(ids)) return;
+        ids.forEach(function (id) { if (byId[id] && !placed[id]) { cols[i].appendChild(byId[id]); placed[id] = true; } });
+      });
+      defaults.forEach(function (ids, i) { ids.forEach(function (id) { if (!placed[id]) cols[i].appendChild(byId[id]); }); });
+    };
+    var store = function (key, value) {
+      try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(value)); } catch (err) { /* demo only */ }
+    };
+    var read = function (key) {
+      try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (err) { return null; }
+    };
+    /* The columns end level only in the default layout, where the right column's ring and half ring
+       grow to fill. Once cards move or hide, the gap can be a whole card tall and a growing chart
+       balloons to fill it, so a changed layout lets each column end at its own height. */
+    var sync = function () {
+      var moved = JSON.stringify(cols.map(function (col) { return cardsIn(col).map(idOf); })) !== JSON.stringify(defaults);
+      var hidden = allCards.some(function (c) { return c.hidden; });
+      layout.classList.toggle('cc-marketing__layout--custom', moved || hidden);
+    };
+    var saveOrder = function () { store(ORDER_KEY, cols.map(function (col) { return cardsIn(col).map(idOf); })); sync(); };
+    var saveHidden = function () {
+      var ids = allCards.filter(function (c) { return c.hidden; }).map(idOf);
+      store(HIDDEN_KEY, ids.length ? ids : null);
+      sync();
+    };
+    var saved = read(ORDER_KEY);
+    if (Array.isArray(saved)) apply(saved);
+    var savedHidden = read(HIDDEN_KEY);
+    if (Array.isArray(savedHidden)) allCards.forEach(function (c) { if (savedHidden.indexOf(idOf(c)) >= 0) c.hidden = true; });
+    sync();
+
+    var announce = document.createElement('span');
+    announce.className = 'cc-live__visually-hidden';
+    announce.setAttribute('aria-live', 'polite');
+    layout.appendChild(announce);
+    var colName = function (col) { return cols.length === 2 ? (cols.indexOf(col) ? 'right column' : 'left column') : 'column ' + (cols.indexOf(col) + 1); };
+    var say = function (card) {
+      var col = card.parentNode;
+      announce.textContent = titleOf(card) + ', position ' + (shownIn(col).indexOf(card) + 1) + ' of ' + shownIn(col).length + ', ' + colName(col);
+    };
+
+    /* Hide card: added to the card's own actions menu, or a menu made for it in the same form
+       (Dropdown.js is a module, so it initialises these after this script has run). */
+    allCards.forEach(function (card) {
+      var title = titleOf(card);
+      var item = '<li role="none"><button type="button" class="dropdown-item" role="menuitem" data-card-hide>' + icon('eye-off') +
+        '<span data-text="Hide card">Hide card</span></button></li>';
+      var trigger = card.querySelector(':scope > .cc-live__card-head .dropdown__trigger[aria-haspopup="menu"]');
+      if (trigger) { trigger.parentNode.querySelector('.dropdown__list').insertAdjacentHTML('beforeend', item); return; }
+      var menu = '<div class="dropdown cc-marketing-menu"><button type="button" class="btn btn--tertiary btn--sm btn--icon dropdown__trigger" aria-haspopup="menu" aria-expanded="false" aria-label="' +
+        esc(title) + ' actions">' + icon('ellipsis') + '</button><div class="dropdown__panel" role="menu" aria-label="' + esc(title) +
+        ' actions"><ul class="dropdown__list">' + item + '</ul></div></div>';
+      var actions = card.querySelector(':scope > .datatables__toolbar .datatables__actions');
+      if (actions) { actions.insertAdjacentHTML('beforeend', menu); return; }
+      var head = card.querySelector(':scope > .cc-live__card-head');
+      if (!head) return;
+      // The head spreads its children apart, so a period button and the menu share one group.
+      var period = head.querySelector(':scope > .cc-marketing-period');
+      var group = document.createElement('div');
+      group.className = 'cc-marketing__head-actions';
+      if (period) group.appendChild(period);
+      group.insertAdjacentHTML('beforeend', menu);
+      head.appendChild(group);
+    });
+    var kebab = document.querySelector('.cc-header .cc-header__kebab');
+    page.addEventListener('click', function (e) {
+      var hide = e.target.closest('[data-card-hide]');
+      if (!hide) return;
+      var card = allCards.filter(function (c) { return c.contains(hide); })[0];
+      if (!card) return;
+      card.hidden = true;
+      saveHidden();
+      announce.textContent = titleOf(card) + ' hidden. Reset layout, in More actions, shows it again.';
+      if (kebab) kebab.focus();
+    });
+
+    document.querySelector('[data-marketing-reset]').addEventListener('click', function () {
+      apply(defaults);
+      allCards.forEach(function (c) { c.hidden = false; });
+      store(ORDER_KEY, null);
+      store(HIDDEN_KEY, null);
+      sync();
+      announce.textContent = 'Layout reset, every card shown';
+    });
+
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      Object.keys(byId).forEach(function (id) {
+        var card = byId[id], head = card.querySelector('.cc-live__card-head');
+        card.classList.add('cc-marketing__card--sortable');
+        if (!head) return;
+        head.setAttribute('tabindex', '0');
+        head.setAttribute('data-card-grip', '');
+        head.title = 'Drag to reorder, or press the arrow keys';
+      });
+
+      var dragging = null;
+      // Only a press on the head itself (not a control in it) makes the card draggable.
+      layout.addEventListener('mousedown', function (e) {
+        var g = e.target.closest('[data-card-grip]');
+        if (g && !e.target.closest(CONTROLS)) g.parentNode.setAttribute('draggable', 'true');
+      });
+      document.addEventListener('mouseup', function () {
+        if (!dragging) Object.keys(byId).forEach(function (id) { byId[id].removeAttribute('draggable'); });
+      });
+      layout.addEventListener('dragstart', function (e) {
+        dragging = e.target.closest && e.target.closest('.cc-marketing__col > .cc-live__card[draggable]');
+        if (!dragging) return;
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', idOf(dragging));
+        dragging.classList.add('cc-marketing__card--dragging');
+      });
+      layout.addEventListener('dragover', function (e) {
+        if (!dragging) return;
+        var col = e.target.closest('.cc-marketing__col');
+        if (!col || col.parentNode !== layout) return;
+        e.preventDefault();
+        var over = e.target.closest('.cc-marketing__col > .cc-live__card');
+        if (over === dragging) return;
+        if (over) {
+          var r = over.getBoundingClientRect();
+          col.insertBefore(dragging, e.clientY > r.top + r.height / 2 ? over.nextSibling : over);
+          return;
+        }
+        // Over a gap, or the empty end of a column: go before the first card whose middle is below.
+        var next = shownIn(col).filter(function (c) {
+          var b = c.getBoundingClientRect();
+          return c !== dragging && e.clientY < b.top + b.height / 2;
+        })[0];
+        if (next) { if (dragging.nextElementSibling !== next) col.insertBefore(dragging, next); }
+        else if (col.lastElementChild !== dragging) col.appendChild(dragging);
+      });
+      layout.addEventListener('drop', function (e) { if (dragging) e.preventDefault(); });
+      layout.addEventListener('dragend', function () {
+        if (!dragging) return;
+        dragging.classList.remove('cc-marketing__card--dragging');
+        dragging.removeAttribute('draggable');
+        dragging = null;
+        saveOrder();
+      });
+      // Keys step over hidden cards, so every press visibly moves the card.
+      layout.addEventListener('keydown', function (e) {
+        var g = e.target.matches && e.target.matches('[data-card-grip]') ? e.target : null;
+        if (!g || ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].indexOf(e.key) < 0) return;
+        var card = g.parentNode, col = card.parentNode, list = shownIn(col), i = list.indexOf(card), c = cols.indexOf(col);
+        if (e.key === 'ArrowUp' && i > 0) col.insertBefore(card, list[i - 1]);
+        else if (e.key === 'ArrowDown' && i < list.length - 1) col.insertBefore(card, list[i + 1].nextSibling);
+        else if ((e.key === 'ArrowLeft' && c > 0) || (e.key === 'ArrowRight' && c < cols.length - 1)) {
+          var to = cols[c + (e.key === 'ArrowLeft' ? -1 : 1)], there = shownIn(to);
+          to.insertBefore(card, there[Math.min(i, there.length)] || null);
+        } else return;
+        e.preventDefault();
+        g.focus();
+        say(card);
+        saveOrder();
+      });
+    }
+  }
+
   icons();
 })();

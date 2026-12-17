@@ -716,4 +716,5 @@ the contract for wiring it to a backend.
 | `marketing-period` | Period pickers | Refetch the card for the chosen period |
 | `marketing-paging` | Top pages table | Server paging, sorting and refresh |
 | `marketing-reports` | View full report / Users report links | The route of each report |
+| `marketing-card-order` | Card order (drag or arrow keys), Hide card, Reset layout | Save the order and hidden cards per user and render with them; localStorage for now |
 | `marketing-widget` | Website traffic menu: Edit widget, Add to repository | Wire to the existing Control actions (both exist) |
