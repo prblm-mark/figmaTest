@@ -235,16 +235,18 @@
   });
 
   /* ── Card order and hiding (designer, 2026-12-17; code-first, after the record sidebar's FactPanels) ──
-   * The cards in the two columns can be dragged by their heads into either column; Overview and
-   * Top pages stay full width at the top and bottom. Controls in a head never start a drag.
-   * Keyboard: the head is focusable; ↑ / ↓ move the card in its column, ← / → to the other column.
+   * The cards in the two columns can be dragged by their heads into either column. Overview and
+   * Top pages stay full width and move as whole rows, above or below the two columns (which move
+   * as one block) and each other (designer, 2026-12-17). Controls in a head never start a drag.
+   * Keyboard: the head is focusable; ↑ / ↓ move the card in its column, ← / → to the other column;
+   * on a full-width card ↑ / ↓ move it one row.
    * Pointer devices only, as the sidebar; a saved order still applies on touch.
    * Every card, the full-width two included, has Hide card in its actions menu (the ellipsis
    * Website traffic already had; the others get one). Reset layout in the header kebab puts the
    * default order back and shows every hidden card.
    * TODO(backend:MarketingDashboard) marketing-card-order: order and hidden cards live in localStorage
-   *   for the demo → save per user { dashboard: 'marketing', columns: [[cardId…], [cardId…]],
-   *   hidden: [cardId…] } and render with it server-side. Unknown / new cards keep their default
+   *   for the demo → save per user { dashboard: 'marketing', full: [cardId | 'columns'…],
+   *   columns: [[cardId…], [cardId…]], hidden: [cardId…] } and render with it server-side. Unknown / new cards keep their default
    *   column and show. */
   var layout = $('.cc-marketing__layout');
   var cols = layout ? Array.prototype.slice.call(layout.querySelectorAll(':scope > .cc-marketing__col')) : [];
@@ -262,7 +264,29 @@
     var byId = {};
     cols.forEach(function (col) { cardsIn(col).forEach(function (c) { byId[idOf(c)] = c; }); });
     // Every card that can be hidden: the column cards plus the full-width Overview and Top pages.
-    var allCards = slice(layout.querySelectorAll(':scope > [aria-labelledby]')).concat(Object.keys(byId).map(function (id) { return byId[id]; }));
+    var fulls = slice(layout.querySelectorAll(':scope > [aria-labelledby]'));
+    var allCards = fulls.concat(Object.keys(byId).map(function (id) { return byId[id]; }));
+    var fullById = function (id) { return fulls.filter(function (f) { return idOf(f) === id; })[0]; };
+
+    /* Rows of the layout: each full-width card, and 'columns' for the two columns as one block. */
+    var COLS = 'columns';
+    var fullOrder = function () {
+      var out = [];
+      slice(layout.children).forEach(function (el) {
+        if (el === cols[0]) out.push(COLS);
+        else if (fulls.indexOf(el) >= 0) out.push(idOf(el));
+      });
+      return out;
+    };
+    var defaultFull = fullOrder();
+    var applyFull = function (order) {
+      var rows = order.filter(function (t, i) { return (t === COLS || fullById(t)) && order.indexOf(t) === i; });
+      defaultFull.forEach(function (t) { if (rows.indexOf(t) < 0) rows.push(t); });
+      rows.forEach(function (t) {
+        if (t === COLS) cols.forEach(function (c) { layout.appendChild(c); });
+        else layout.appendChild(fullById(t));
+      });
+    };
 
     var apply = function (order) {
       var placed = {};
@@ -282,18 +306,23 @@
        grow to fill. Once cards move or hide, the gap can be a whole card tall and a growing chart
        balloons to fill it, so a changed layout lets each column end at its own height. */
     var sync = function () {
-      var moved = JSON.stringify(cols.map(function (col) { return cardsIn(col).map(idOf); })) !== JSON.stringify(defaults);
+      var moved = JSON.stringify(cols.map(function (col) { return cardsIn(col).map(idOf); })) !== JSON.stringify(defaults) ||
+        JSON.stringify(fullOrder()) !== JSON.stringify(defaultFull);
       var hidden = allCards.some(function (c) { return c.hidden; });
       layout.classList.toggle('cc-marketing__layout--custom', moved || hidden);
     };
-    var saveOrder = function () { store(ORDER_KEY, cols.map(function (col) { return cardsIn(col).map(idOf); })); sync(); };
+    var saveOrder = function () { store(ORDER_KEY, { full: fullOrder(), columns: cols.map(function (col) { return cardsIn(col).map(idOf); }) }); sync(); };
     var saveHidden = function () {
       var ids = allCards.filter(function (c) { return c.hidden; }).map(idOf);
       store(HIDDEN_KEY, ids.length ? ids : null);
       sync();
     };
     var saved = read(ORDER_KEY);
-    if (Array.isArray(saved)) apply(saved);
+    if (Array.isArray(saved)) apply(saved);  // the first form: columns only
+    else if (saved && typeof saved === 'object') {
+      if (Array.isArray(saved.columns)) apply(saved.columns);
+      if (Array.isArray(saved.full)) applyFull(saved.full);
+    }
     var savedHidden = read(HIDDEN_KEY);
     if (Array.isArray(savedHidden)) allCards.forEach(function (c) { if (savedHidden.indexOf(idOf(c)) >= 0) c.hidden = true; });
     sync();
@@ -345,6 +374,7 @@
 
     document.querySelector('[data-marketing-reset]').addEventListener('click', function () {
       apply(defaults);
+      applyFull(defaultFull);
       allCards.forEach(function (c) { c.hidden = false; });
       store(ORDER_KEY, null);
       store(HIDDEN_KEY, null);
@@ -353,8 +383,8 @@
     });
 
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      Object.keys(byId).forEach(function (id) {
-        var card = byId[id], head = card.querySelector('.cc-live__card-head');
+      allCards.forEach(function (card) {
+        var head = card.querySelector(':scope > .cc-live__card-head, :scope > .datatables__toolbar');
         card.classList.add('cc-marketing__card--sortable');
         if (!head) return;
         head.setAttribute('tabindex', '0');
@@ -369,10 +399,10 @@
         if (g && !e.target.closest(CONTROLS)) g.parentNode.setAttribute('draggable', 'true');
       });
       document.addEventListener('mouseup', function () {
-        if (!dragging) Object.keys(byId).forEach(function (id) { byId[id].removeAttribute('draggable'); });
+        if (!dragging) allCards.forEach(function (c) { c.removeAttribute('draggable'); });
       });
       layout.addEventListener('dragstart', function (e) {
-        dragging = e.target.closest && e.target.closest('.cc-marketing__col > .cc-live__card[draggable]');
+        dragging = e.target.closest && e.target.closest('.cc-marketing__card--sortable[draggable]');
         if (!dragging) return;
         e.dataTransfer.effectAllowed = 'move';
         e.dataTransfer.setData('text/plain', idOf(dragging));
@@ -380,6 +410,7 @@
       });
       layout.addEventListener('dragover', function (e) {
         if (!dragging) return;
+        if (fulls.indexOf(dragging) >= 0) { e.preventDefault(); placeFull(e.clientY); return; }
         var col = e.target.closest('.cc-marketing__col');
         if (!col || col.parentNode !== layout) return;
         e.preventDefault();
@@ -398,6 +429,24 @@
         if (next) { if (dragging.nextElementSibling !== next) col.insertBefore(dragging, next); }
         else if (col.lastElementChild !== dragging) col.appendChild(dragging);
       });
+      /* A full-width card goes before the first other row whose middle is below the pointer. The
+         columns block is measured top of the higher column to bottom of the lower. */
+      var placeFull = function (y) {
+        var rows = fullOrder().filter(function (t) { return t !== idOf(dragging) && (t === COLS || !fullById(t).hidden); });
+        var next = rows.filter(function (t) {
+          var top, bottom;
+          if (t === COLS) {
+            var rs = cols.map(function (c) { return c.getBoundingClientRect(); });
+            top = Math.min.apply(null, rs.map(function (r) { return r.top; }));
+            bottom = Math.max.apply(null, rs.map(function (r) { return r.bottom; }));
+          } else { var b = fullById(t).getBoundingClientRect(); top = b.top; bottom = b.bottom; }
+          return y < (top + bottom) / 2;
+        })[0];
+        var order = fullOrder(), now = order.indexOf(idOf(dragging));
+        if (next) {
+          if (order[now + 1] !== next) layout.insertBefore(dragging, next === COLS ? cols[0] : fullById(next));
+        } else if (now !== order.length - 1) layout.appendChild(dragging);
+      };
       layout.addEventListener('drop', function (e) { if (dragging) e.preventDefault(); });
       layout.addEventListener('dragend', function () {
         if (!dragging) return;
@@ -410,7 +459,21 @@
       layout.addEventListener('keydown', function (e) {
         var g = e.target.matches && e.target.matches('[data-card-grip]') ? e.target : null;
         if (!g || ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].indexOf(e.key) < 0) return;
-        var card = g.parentNode, col = card.parentNode, list = shownIn(col), i = list.indexOf(card), c = cols.indexOf(col);
+        var card = g.parentNode;
+        if (fulls.indexOf(card) >= 0) {
+          if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+          var rows = fullOrder().filter(function (t) { return t === COLS || !fullById(t).hidden; });
+          var k = rows.indexOf(idOf(card)), to = rows[k + (e.key === 'ArrowUp' ? -1 : 1)];
+          if (!to) return;
+          if (e.key === 'ArrowUp') layout.insertBefore(card, to === COLS ? cols[0] : fullById(to));
+          else layout.insertBefore(card, (to === COLS ? cols[cols.length - 1] : fullById(to)).nextSibling);
+          e.preventDefault();
+          g.focus();
+          announce.textContent = titleOf(card) + ', row ' + (k + (e.key === 'ArrowUp' ? 0 : 2)) + ' of ' + rows.length;
+          saveOrder();
+          return;
+        }
+        var col = card.parentNode, list = shownIn(col), i = list.indexOf(card), c = cols.indexOf(col);
         if (e.key === 'ArrowUp' && i > 0) col.insertBefore(card, list[i - 1]);
         else if (e.key === 'ArrowDown' && i < list.length - 1) col.insertBefore(card, list[i + 1].nextSibling);
         else if ((e.key === 'ArrowLeft' && c > 0) || (e.key === 'ArrowRight' && c < cols.length - 1)) {

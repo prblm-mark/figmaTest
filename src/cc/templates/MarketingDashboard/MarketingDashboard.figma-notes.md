@@ -59,11 +59,13 @@ under the card title. Tables drop columns into the kebab row as they narrow.
 ## Reorderable cards (designer, 2026-12-17; code-first)
 
 The seven cards in the two columns can be dragged by their heads into either column, as the record
-sidebar's FactPanels are. Overview and Top pages stay full width at the top and bottom. Controls in a
-head never start a drag. On pointer devices the head gets a grab cursor (`.cc-marketing__card--sortable`)
+sidebar's FactPanels are. Overview and Top pages stay full width and move as whole rows, above or below
+the two columns (which move together as one block) and each other; Top pages is dragged by its table
+toolbar. Controls in a head never start a drag. On pointer devices the head gets a grab cursor (`.cc-marketing__card--sortable`)
 and the card being dragged is at half opacity (`.cc-marketing__card--dragging`); nothing is added to the
 layout. Keyboard: the head is focusable; up and down move the card in its column, left and right move
-it to the other column, and a live region says where it went. The order is saved per viewer
+it to the other column; on Overview or Top pages up and down move it one row. A live region says where
+it went. The order is saved per viewer
 (localStorage `cc-marketing-dashboard-order`).
 
 Every card, Overview and Top pages included, has **Hide card** in its actions menu: the ellipsis menu

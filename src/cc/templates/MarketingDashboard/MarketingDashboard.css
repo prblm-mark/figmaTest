@@ -87,8 +87,8 @@
 
 /* ── Reorderable cards (2026-12-17) — as the record sidebar's FactPanels: the head is the drag area,
    a grab cursor and nothing added to the layout. Controls in the head keep their own cursor. ── */
-.cc-marketing__card--sortable > .cc-live__card-head { cursor: grab; }
-.cc-marketing__card--dragging, .cc-marketing__card--dragging > .cc-live__card-head { cursor: grabbing; }
+.cc-marketing__card--sortable > .cc-live__card-head, .cc-marketing__card--sortable > .datatables__toolbar { cursor: grab; }
+.cc-marketing__card--dragging, .cc-marketing__card--dragging > .cc-live__card-head, .cc-marketing__card--dragging > .datatables__toolbar { cursor: grabbing; }
 .cc-marketing__card--dragging { opacity: 0.5; }
 
 /* A card's period button and its actions menu, side by side at the end of the head. */
