@@ -448,7 +448,31 @@
         } else if (now !== order.length - 1) layout.appendChild(dragging);
       };
       layout.addEventListener('drop', function (e) { if (dragging) e.preventDefault(); });
+      /* Scroll while dragging. Browsers only auto-scroll the window, and here the page box
+         (.cc-control__page) is the scroller, so near its top or bottom edge it scrolls itself, faster
+         the nearer the pointer. dragover keeps firing as it scrolls, so the card keeps finding its
+         place; above the page box (over the header) counts as the top edge. */
+      var EDGE = 0.15;    // the outer 15% of the page box, top and bottom
+      var MAX_STEP = 28;  // px per frame at the very edge
+      var pointerY = null, frame = 0;
+      var autoScroll = function () {
+        frame = 0;
+        if (!dragging || pointerY === null) return;
+        var r = page.getBoundingClientRect(), zone = r.height * EDGE, step = 0;
+        if (pointerY < r.top + zone) step = -Math.min(1, (r.top + zone - pointerY) / zone);
+        else if (pointerY > r.bottom - zone) step = Math.min(1, (pointerY - (r.bottom - zone)) / zone);
+        if (!step) return;
+        page.scrollTop += Math.round(step * MAX_STEP) || step;
+        frame = requestAnimationFrame(autoScroll);
+      };
+      document.addEventListener('dragover', function (e) {
+        if (!dragging) return;
+        pointerY = e.clientY;
+        if (!frame) frame = requestAnimationFrame(autoScroll);
+      });
       layout.addEventListener('dragend', function () {
+        pointerY = null;
+        if (frame) { cancelAnimationFrame(frame); frame = 0; }
         if (!dragging) return;
         dragging.classList.remove('cc-marketing__card--dragging');
         dragging.removeAttribute('draggable');
