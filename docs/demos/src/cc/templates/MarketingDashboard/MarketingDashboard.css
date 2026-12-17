@@ -1,0 +1,102 @@
+/* Marketing Dashboard : page layout for the Control Centre screen, after Flowbite's marketing dashboard.
+ * Cards, card titles and the table card come from LiveDashboard.css (.cc-live__*), as CRM Analysis and
+ * Sales Leaderboard do. No shell values are set here: the page box is
+ * ControlScreen.css's. MetricStrip, SplitBar, StatGrid, Heatmap and GeoMap are in src/patterns. */
+.cc-marketing__layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ao-spacing-5); min-inline-size: 0; }
+.cc-marketing__overview, .cc-marketing__pages { grid-column: 1 / -1; }
+/* Two independent stacks, as the reference. The right one is shorter, so its ring and gauge grow to
+   end level with the left; if the left is ever shorter its last card grows instead. */
+.cc-marketing__col { display: flex; flex-direction: column; gap: inherit; min-inline-size: 0; }
+.cc-marketing__col > :last-child, .cc-marketing__grow { flex: 1 1 auto; }
+
+.cc-marketing__rule { inline-size: 100%; block-size: 1px; margin: 0; border: 0; background-color: var(--ao-border-secondary); }
+.cc-marketing .cc-live__card-head { align-items: flex-start; }
+.cc-marketing__heading { display: flex; flex-direction: column; gap: var(--ao-spacing-1); min-inline-size: 0; }
+.cc-marketing__title-line { display: flex; align-items: center; gap: var(--ao-spacing-2); }
+.cc-marketing__sub { margin: 0; font-family: var(--ao-font-title); font-size: var(--ao-font-fixed-xs); line-height: var(--ao-leading-sm); color: var(--ao-text-contrast); }
+.cc-marketing__link-row { margin-block-start: auto; }
+.cc-marketing__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ao-spacing-3); padding-block-start: var(--ao-spacing-5); border-block-start: 1px solid var(--ao-border-secondary); }
+
+.cc-marketing .btn svg, .cc-marketing .btn [data-lucide],
+.cc-marketing .badge svg, .cc-marketing .chart__report-link svg { inline-size: var(--ao-icon-size-sm); block-size: var(--ao-icon-size-sm); }
+.cc-marketing .badge--sm svg { inline-size: var(--ao-icon-size-xs); block-size: var(--ao-icon-size-xs); }
+
+/* ── Period picker: Dropdown + DropdownItem, with Input (sm) for a custom period ── */
+.cc-marketing-period { flex: none; }
+.cc-marketing-period .dropdown__panel { inset-inline: auto 0; gap: var(--ao-spacing-3); }
+.cc-marketing-period__custom { display: flex; flex-direction: column; gap: var(--ao-spacing-3); padding-inline: var(--ao-spacing-4); }
+.cc-marketing-period--start .dropdown__panel { inset-inline: 0 auto; }
+
+/* ── Overview ── */
+.cc-marketing__trends { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ao-spacing-7); }
+.cc-marketing__trend { display: flex; flex-direction: column; gap: var(--ao-spacing-3); min-inline-size: 0; }
+.cc-marketing__trend-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ao-spacing-3); }
+.cc-marketing__trend-canvas { position: relative; block-size: var(--ao-size-2); }
+
+/* ── Round charts. The canvas is out of flow so Chart.js cannot feed its height back. ── */
+.cc-marketing__canvas { position: relative; flex: 1 1 auto; min-block-size: var(--ao-size-4); }
+.cc-marketing__canvas--gauge { min-block-size: var(--ao-size-3); }
+.cc-marketing__canvas canvas, .cc-marketing__trend-canvas canvas { position: absolute; inset: 0; }
+.cc-marketing__centre { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.cc-marketing__centre strong { font-family: var(--ao-font-title); font-size: var(--ao-font-fixed-xl); font-weight: var(--ao-font-bold); line-height: var(--ao-leading-lg); color: var(--ao-text-primary); }
+
+/* Legend: swatch, name, value. The value is always written out; some hues sit just under 3:1. */
+.cc-marketing-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ao-spacing-3) var(--ao-spacing-5); margin: 0; padding: 0; list-style: none; font-family: var(--ao-font-title); font-size: var(--ao-font-fixed-xxs); line-height: var(--ao-leading-xs); color: var(--ao-text-secondary); }
+.cc-marketing-legend li { display: inline-flex; align-items: center; gap: var(--ao-spacing-2); }
+.cc-marketing-legend strong { font-weight: var(--ao-font-semibold); color: var(--ao-text-primary); }
+.cc-marketing-swatch { flex: none; display: inline-block; inline-size: var(--ao-spacing-3); block-size: var(--ao-spacing-3); border-radius: var(--ao-radius-full); background-color: var(--mk-colour); }
+
+/* ── Info tip: our Tooltip on a button, shown on hover and focus ── */
+.cc-marketing-tip { position: relative; display: inline-flex; }
+.cc-marketing-tip__btn { display: inline-flex; padding: 0; border: 0; border-radius: var(--ao-radius-full); background: none; color: var(--ao-icon-secondary); cursor: help; }
+.cc-marketing-tip__btn svg { inline-size: var(--ao-icon-size-sm); block-size: var(--ao-icon-size-sm); }
+/* 16px icon, 48px target */
+.cc-marketing-tip__btn { position: relative; }
+.cc-marketing-tip__btn::after { content: ""; position: absolute; inset: calc(-1 * var(--ao-spacing-5)); }
+.cc-marketing-tip .tooltip { position: absolute; z-index: 10; inset-block-start: calc(100% + var(--ao-spacing-3)); inset-inline-start: calc(-1 * var(--ao-spacing-13)); display: none; inline-size: var(--ao-size-4); }
+.cc-marketing-tip:hover .tooltip, .cc-marketing-tip:focus-within .tooltip { display: flex; }
+.cc-marketing-tip.cc-marketing-tip--closed .tooltip { display: none; }
+.cc-marketing-tip .tooltip__text strong { font-weight: var(--ao-font-semibold); }
+
+/* ── Device checkboxes ── */
+.cc-marketing__checks { display: flex; flex-wrap: wrap; gap: var(--ao-spacing-3) var(--ao-spacing-5); margin: 0; padding: 0; border: 0; }
+
+/* ── Tables inside a card: the Datatables fit without its own card chrome ── */
+.cc-marketing.cc-live .datatables.cc-marketing-table { border: 0; border-radius: 0; box-shadow: none; }
+.cc-marketing-table .table tbody td { height: auto; }
+.cc-marketing-table .table th.cc-live__num { text-align: end; }
+.datatables.cc-marketing-table .table thead th:first-child, .datatables.cc-marketing-table .table tbody td:first-child { padding-inline-start: 0; }
+.datatables.cc-marketing-table .table thead th.datatables__col--end, .datatables.cc-marketing-table .table tbody td.datatables__col--end { padding-inline-end: 0; }
+.cc-marketing-table__name { display: inline-flex; align-items: center; gap: var(--ao-spacing-3); }
+.cc-marketing-trend-value { display: inline-flex; align-items: center; gap: var(--ao-spacing-1); font-variant-numeric: tabular-nums; }
+.cc-marketing-trend-value svg { inline-size: var(--ao-icon-size-xs); block-size: var(--ao-icon-size-xs); }
+.cc-marketing-up svg { color: var(--ao-text-success); }
+.cc-marketing-down svg { color: var(--ao-text-error); }
+
+/* ── Ask Affino AI: ActionCard + description, with a leading icon ── */
+.cc-marketing__prompts { display: flex; flex-direction: column; gap: var(--ao-spacing-4); margin: 0; padding: 0; list-style: none; }
+.cc-marketing__prompts .action-card { gap: var(--ao-spacing-4); font: inherit; text-align: start; cursor: pointer; }
+.cc-marketing__prompt-icon { flex: none; inline-size: var(--ao-icon-size-md); block-size: var(--ao-icon-size-md); color: var(--ao-icon-secondary); }
+
+/* ── Top pages ── */
+.cc-marketing__pages .table td.cc-marketing__path { white-space: normal; overflow-wrap: break-word; font-weight: var(--ao-font-medium); }
+.cc-marketing__share { font-weight: var(--ao-font-regular); color: var(--ao-text-contrast); }
+
+/* ── Narrow page column (the docked menu counts, so cs-page rather than the window) ── */
+@container cs-page (max-width: 1023px) {
+  .cc-marketing__layout { grid-template-columns: minmax(0, 1fr); }
+}
+@container cs-page (max-width: 767px) {
+  .cc-marketing__trends { grid-template-columns: minmax(0, 1fr); gap: var(--ao-spacing-6); }
+}
+@container cs-page (max-width: 479px) {
+  /* The period button drops under the title instead of squeezing it. */
+  .cc-marketing .cc-live__card-head:has([data-period-label]) { flex-direction: column; }
+  .cc-live__card-head .cc-marketing-period:has([data-period-label]) .dropdown__panel { inset-inline: 0 auto; }
+  .cc-marketing__prompts .action-card__title { white-space: normal; }
+  .cc-marketing__pages .datatables__toolbar, .cc-marketing__pages .datatables__footer { flex-wrap: wrap; }
+  .cc-marketing__pages .cc-marketing__page-far { display: none; }
+}
+
+/* ── Full width: Live Dashboard's 12px gaps (its rule names its own grid) ── */
+.cc-live--full .cc-marketing__layout { gap: var(--ao-spacing-4); }

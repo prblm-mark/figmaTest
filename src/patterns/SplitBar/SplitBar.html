@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../components/dark-mode-toggle.js"></script>
+  <title>SplitBar — Affino Design System</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="SplitBar.css">
+  <style>
+    body { margin: 0; padding: var(--ao-spacing-7); background: var(--ao-surface-secondary); color: var(--ao-text-primary); font-family: var(--ao-font-body); min-height: 100vh; }
+    .demo-section { margin-block-end: var(--ao-spacing-7); }
+    .demo-section h2 { margin: 0 0 var(--ao-spacing-4); font-family: var(--ao-font-title); font-size: var(--ao-font-fixed-sm); font-weight: var(--ao-font-semibold); }
+    .demo-card { display: flex; flex-direction: column; gap: var(--ao-spacing-5); padding: var(--ao-spacing-6); background: var(--ao-surface-primary); border: 1px solid var(--ao-border-card); border-radius: var(--ao-radius-md); }
+    .demo-card--half { max-inline-size: var(--ao-size-10); }
+    .demo-card--narrow { max-inline-size: var(--ao-size-6); }
+  </style>
+</head>
+<body>
+  <section class="demo-section"><h2>Three parts</h2><div class="demo-card">
+  <div class="split-bar"><ul class="split-bar__parts">
+    <li class="split-bar__part" style="--split-bar-share:45;--split-bar-colour:var(--ao-accent-lagoon-solid)"><span class="split-bar__label"><i data-lucide="monitor" aria-hidden="true"></i>Desktop</span><span class="split-bar__value">45%</span><span class="split-bar__note">367.3k visits</span><span class="split-bar__segment" aria-hidden="true"></span></li>
+    <li class="split-bar__part" style="--split-bar-share:35;--split-bar-colour:var(--ao-accent-purple-solid)"><span class="split-bar__label"><i data-lucide="smartphone" aria-hidden="true"></i>Mobile</span><span class="split-bar__value">35%</span><span class="split-bar__note">285.7k visits</span><span class="split-bar__segment" aria-hidden="true"></span></li>
+    <li class="split-bar__part" style="--split-bar-share:20;--split-bar-colour:var(--ao-accent-orange-radix-solid)"><span class="split-bar__label"><i data-lucide="tablet" aria-hidden="true"></i>Tablet</span><span class="split-bar__value">20%</span><span class="split-bar__note">163.3k visits</span><span class="split-bar__segment" aria-hidden="true"></span></li>
+  </ul></div>
+  </div></section>
+  <section class="demo-section"><h2>Two parts</h2><div class="demo-card demo-card--half">
+  <div class="split-bar"><ul class="split-bar__parts">
+    <li class="split-bar__part" style="--split-bar-share:62;--split-bar-colour:var(--ao-accent-lagoon-solid)"><span class="split-bar__label"><i data-lucide="user-plus" aria-hidden="true"></i>New</span><span class="split-bar__value">62%</span><span class="split-bar__note">407.8k visitors</span><span class="split-bar__segment" aria-hidden="true"></span></li>
+    <li class="split-bar__part" style="--split-bar-share:38;--split-bar-colour:var(--ao-accent-purple-solid)"><span class="split-bar__label"><i data-lucide="repeat" aria-hidden="true"></i>Returning</span><span class="split-bar__value">38%</span><span class="split-bar__note">250.0k visitors</span><span class="split-bar__segment" aria-hidden="true"></span></li>
+  </ul></div>
+  </div></section>
+  <section class="demo-section"><h2>Narrow (under 480px)</h2><div class="demo-card demo-card--narrow">
+  <div class="split-bar"><ul class="split-bar__parts">
+    <li class="split-bar__part" style="--split-bar-share:45;--split-bar-colour:var(--ao-accent-lagoon-solid)"><span class="split-bar__label"><i data-lucide="monitor" aria-hidden="true"></i>Desktop</span><span class="split-bar__value">45%</span><span class="split-bar__note">367.3k visits</span><span class="split-bar__segment" aria-hidden="true"></span></li>
+    <li class="split-bar__part" style="--split-bar-share:35;--split-bar-colour:var(--ao-accent-purple-solid)"><span class="split-bar__label"><i data-lucide="smartphone" aria-hidden="true"></i>Mobile</span><span class="split-bar__value">35%</span><span class="split-bar__note">285.7k visits</span><span class="split-bar__segment" aria-hidden="true"></span></li>
+    <li class="split-bar__part" style="--split-bar-share:20;--split-bar-colour:var(--ao-accent-orange-radix-solid)"><span class="split-bar__label"><i data-lucide="tablet" aria-hidden="true"></i>Tablet</span><span class="split-bar__value">20%</span><span class="split-bar__note">163.3k visits</span><span class="split-bar__segment" aria-hidden="true"></span></li>
+  </ul></div>
+  </div></section>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

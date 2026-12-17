@@ -1,0 +1,42 @@
+/* StatGrid pattern (code-first, 2026-12-17; no Figma node yet) — figures in two ruled columns: change, value, label. For a set of
+ * related numbers inside one card, where six StatCards would be six more boxes. */
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+.stat-grid__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ao-spacing-1);
+  min-inline-size: 0;
+  padding: var(--ao-spacing-4) var(--ao-spacing-5);
+  border-block-end: 1px solid var(--ao-border-secondary);
+}
+.stat-grid__item:nth-child(odd) { padding-inline-start: 0; border-inline-end: 1px solid var(--ao-border-secondary); }
+.stat-grid__item:nth-child(even) { padding-inline-end: 0; }
+.stat-grid__item:nth-last-child(-n + 2) { border-block-end: 0; }
+.stat-grid__change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ao-spacing-1);
+  margin: 0;
+  font-family: var(--ao-font-title);
+  font-size: var(--ao-font-fixed-xxs);
+  font-weight: var(--ao-font-semibold);
+  line-height: var(--ao-leading-xs);
+  color: var(--ao-text-success);
+}
+.stat-grid__change--bad { color: var(--ao-text-error); }
+.stat-grid__change svg, .stat-grid__change [data-lucide] { inline-size: var(--ao-icon-size-xs); block-size: var(--ao-icon-size-xs); }
+.stat-grid__value {
+  margin: 0;
+  font-family: var(--ao-font-title);
+  font-size: var(--ao-font-fixed-xl);
+  font-weight: var(--ao-font-bold);
+  line-height: var(--ao-leading-lg);
+  font-variant-numeric: tabular-nums;
+  color: var(--ao-text-primary);
+}
+.stat-grid__label {
+  font-family: var(--ao-font-title);
+  font-size: var(--ao-font-fixed-xxs);
+  line-height: var(--ao-leading-xs);
+  color: var(--ao-text-contrast);
+}

@@ -1,0 +1,33 @@
+/* MetricStrip pattern (code-first, 2026-12-17; no Figma node yet) — a row of headline figures with no tiles: label, value + change
+ * badge, what it is compared with. Use it where StatCard's boxes would be too heavy.
+ * Six, three or two across by its own width, so a row is never left with one stray figure. */
+.metric-strip { container: metric-strip / inline-size; }
+.metric-strip__list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--ao-spacing-6);
+  margin: 0;
+  min-inline-size: 0;
+}
+.metric-strip__item { display: flex; flex-direction: column; gap: var(--ao-spacing-2); min-inline-size: 0; }
+.metric-strip__label,
+.metric-strip__versus {
+  margin: 0;
+  font-family: var(--ao-font-title);
+  font-weight: var(--ao-font-regular);
+  font-size: var(--ao-font-fixed-xs);
+  line-height: var(--ao-leading-sm);
+  color: var(--ao-text-contrast);
+}
+.metric-strip__versus { font-size: var(--ao-font-fixed-xxs); line-height: var(--ao-leading-xs); }
+.metric-strip__figure { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ao-spacing-3); margin: 0; }
+.metric-strip__value {
+  font-family: var(--ao-font-title);
+  font-size: var(--ao-font-fixed-xl);
+  font-weight: var(--ao-font-bold);
+  line-height: var(--ao-leading-lg);
+  font-variant-numeric: tabular-nums;
+  color: var(--ao-text-primary);
+}
+@container metric-strip (max-width: 1059px) { .metric-strip__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container metric-strip (max-width: 559px) { .metric-strip__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ao-spacing-5); } }

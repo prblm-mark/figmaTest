@@ -1,0 +1,41 @@
+/* Heatmap pattern (code-first, 2026-12-17; no Figma node yet) — a value for every row x column, one hue from the card surface up to
+ * lagoon. Set --heatmap-level (0 to 1) on each cell. The mix starts from surface-primary, so dark
+ * mode runs from dark to bright without its own scale. Every cell's value is also text (hidden). */
+.heatmap { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--ao-spacing-0-5); min-block-size: var(--ao-size-5); }
+.heatmap__row {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: var(--ao-spacing-8) repeat(var(--heatmap-columns), minmax(0, 1fr));
+  gap: var(--ao-spacing-0-5);
+}
+.heatmap__row--head { flex: none; }
+.heatmap__day, .heatmap__hour {
+  align-self: center;
+  overflow: hidden;
+  font-family: var(--ao-font-title);
+  font-size: var(--ao-font-fixed-xxs);
+  line-height: var(--ao-leading-xs);
+  color: var(--ao-text-contrast);
+}
+.heatmap__hour { padding-block-start: var(--ao-spacing-2); text-align: center; }
+.heatmap__cell {
+  position: relative;
+  border-radius: var(--ao-radius-xs);
+  background-color: color-mix(in oklab, var(--ao-accent-lagoon-solid) calc(8% + var(--heatmap-level) * 92%), var(--ao-surface-primary));
+}
+.heatmap__cell:hover { outline: 2px solid var(--ao-border-primary); outline-offset: -1px; }
+.heatmap__value { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Scale key: less to more. */
+.heatmap-key { display: inline-flex; align-items: center; gap: var(--ao-spacing-3); font-family: var(--ao-font-title); font-size: var(--ao-font-fixed-xxs); line-height: var(--ao-leading-xs); color: var(--ao-text-contrast); }
+.heatmap-key__ramp {
+  inline-size: var(--ao-spacing-13);
+  block-size: var(--ao-spacing-3);
+  border-radius: var(--ao-radius-full);
+  background: linear-gradient(to right in oklab, color-mix(in oklab, var(--ao-accent-lagoon-solid) 8%, var(--ao-surface-primary)), var(--ao-accent-lagoon-solid));
+}
+/* Narrow card: every other hour label, so they never run together. */
+.heatmap-card { container: heatmap-card / inline-size; }
+@container heatmap-card (max-width: 559px) {
+  .heatmap__row .heatmap__hour:nth-child(odd) { inline-size: 0; overflow: hidden; visibility: hidden; }
+  .heatmap__hour { overflow: visible; white-space: nowrap; justify-self: center; }
+}

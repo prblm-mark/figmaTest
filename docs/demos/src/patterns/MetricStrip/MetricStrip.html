@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../components/dark-mode-toggle.js"></script>
+  <title>MetricStrip — Affino Design System</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../components/Badge/Badge.css">
+  <link rel="stylesheet" href="MetricStrip.css">
+  <style>
+    body { margin: 0; padding: var(--ao-spacing-7); background: var(--ao-surface-secondary); color: var(--ao-text-primary); font-family: var(--ao-font-body); min-height: 100vh; }
+    .demo-section { margin-block-end: var(--ao-spacing-7); }
+    .demo-section h2 { margin: 0 0 var(--ao-spacing-4); font-family: var(--ao-font-title); font-size: var(--ao-font-fixed-sm); font-weight: var(--ao-font-semibold); }
+    .demo-card { display: flex; flex-direction: column; gap: var(--ao-spacing-5); padding: var(--ao-spacing-6); background: var(--ao-surface-primary); border: 1px solid var(--ao-border-card); border-radius: var(--ao-radius-md); }
+    .demo-card--half { max-inline-size: var(--ao-size-10); }
+    .demo-card--narrow { max-inline-size: var(--ao-size-6); }
+  </style>
+</head>
+<body>
+  <section class="demo-section"><h2>Six across (1060px and wider), then three</h2><div class="demo-card">
+  <div class="metric-strip"><dl class="metric-strip__list">
+    <div class="metric-strip__item"><dt class="metric-strip__label">Live users</dt><dd class="metric-strip__figure"><span class="metric-strip__value">475</span><span class="badge badge--sm badge--success"><i data-lucide="arrow-up" aria-hidden="true"></i>+1.4%</span></dd><dd class="metric-strip__versus">vs last day</dd></div>
+    <div class="metric-strip__item"><dt class="metric-strip__label">Visitors</dt><dd class="metric-strip__figure"><span class="metric-strip__value">657.8k</span><span class="badge badge--sm badge--danger"><i data-lucide="arrow-down" aria-hidden="true"></i>−2%</span></dd><dd class="metric-strip__versus">vs last month</dd></div>
+    <div class="metric-strip__item"><dt class="metric-strip__label">Views</dt><dd class="metric-strip__figure"><span class="metric-strip__value">849.7k</span><span class="badge badge--sm badge--success"><i data-lucide="arrow-up" aria-hidden="true"></i>+4.2%</span></dd><dd class="metric-strip__versus">vs last month</dd></div>
+    <div class="metric-strip__item"><dt class="metric-strip__label">Avg. time on site</dt><dd class="metric-strip__figure"><span class="metric-strip__value">04:14</span><span class="badge badge--sm badge--success"><i data-lucide="arrow-up" aria-hidden="true"></i>+5%</span></dd><dd class="metric-strip__versus">vs last month</dd></div>
+    <div class="metric-strip__item"><dt class="metric-strip__label">Bounce rate</dt><dd class="metric-strip__figure"><span class="metric-strip__value">40%</span><span class="badge badge--sm badge--danger"><i data-lucide="arrow-up" aria-hidden="true"></i>+2.3%</span></dd><dd class="metric-strip__versus">vs last month</dd></div>
+    <div class="metric-strip__item"><dt class="metric-strip__label">Completions</dt><dd class="metric-strip__figure"><span class="metric-strip__value">20.5k</span><span class="badge badge--sm badge--success"><i data-lucide="arrow-up" aria-hidden="true"></i>+1%</span></dd><dd class="metric-strip__versus">vs last month</dd></div>
+  </dl></div>
+  </div></section>
+  <section class="demo-section"><h2>Two across (under 560px)</h2><div class="demo-card demo-card--narrow">
+  <div class="metric-strip"><dl class="metric-strip__list">
+    <div class="metric-strip__item"><dt class="metric-strip__label">Live users</dt><dd class="metric-strip__figure"><span class="metric-strip__value">475</span><span class="badge badge--sm badge--success"><i data-lucide="arrow-up" aria-hidden="true"></i>+1.4%</span></dd><dd class="metric-strip__versus">vs last day</dd></div>
+    <div class="metric-strip__item"><dt class="metric-strip__label">Visitors</dt><dd class="metric-strip__figure"><span class="metric-strip__value">657.8k</span><span class="badge badge--sm badge--danger"><i data-lucide="arrow-down" aria-hidden="true"></i>−2%</span></dd><dd class="metric-strip__versus">vs last month</dd></div>
+    <div class="metric-strip__item"><dt class="metric-strip__label">Views</dt><dd class="metric-strip__figure"><span class="metric-strip__value">849.7k</span><span class="badge badge--sm badge--success"><i data-lucide="arrow-up" aria-hidden="true"></i>+4.2%</span></dd><dd class="metric-strip__versus">vs last month</dd></div>
+    <div class="metric-strip__item"><dt class="metric-strip__label">Avg. time on site</dt><dd class="metric-strip__figure"><span class="metric-strip__value">04:14</span><span class="badge badge--sm badge--success"><i data-lucide="arrow-up" aria-hidden="true"></i>+5%</span></dd><dd class="metric-strip__versus">vs last month</dd></div>
+    <div class="metric-strip__item"><dt class="metric-strip__label">Bounce rate</dt><dd class="metric-strip__figure"><span class="metric-strip__value">40%</span><span class="badge badge--sm badge--danger"><i data-lucide="arrow-up" aria-hidden="true"></i>+2.3%</span></dd><dd class="metric-strip__versus">vs last month</dd></div>
+    <div class="metric-strip__item"><dt class="metric-strip__label">Completions</dt><dd class="metric-strip__figure"><span class="metric-strip__value">20.5k</span><span class="badge badge--sm badge--success"><i data-lucide="arrow-up" aria-hidden="true"></i>+1%</span></dd><dd class="metric-strip__versus">vs last month</dd></div>
+  </dl></div>
+  </div></section>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../components/dark-mode-toggle.js"></script>
+  <title>StatGrid — Affino Design System</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="StatGrid.css">
+  <style>
+    body { margin: 0; padding: var(--ao-spacing-7); background: var(--ao-surface-secondary); color: var(--ao-text-primary); font-family: var(--ao-font-body); min-height: 100vh; }
+    .demo-section { margin-block-end: var(--ao-spacing-7); }
+    .demo-section h2 { margin: 0 0 var(--ao-spacing-4); font-family: var(--ao-font-title); font-size: var(--ao-font-fixed-sm); font-weight: var(--ao-font-semibold); }
+    .demo-card { display: flex; flex-direction: column; gap: var(--ao-spacing-5); padding: var(--ao-spacing-6); background: var(--ao-surface-primary); border: 1px solid var(--ao-border-card); border-radius: var(--ao-radius-md); }
+    .demo-card--half { max-inline-size: var(--ao-size-10); }
+    .demo-card--narrow { max-inline-size: var(--ao-size-6); }
+  </style>
+</head>
+<body>
+  <section class="demo-section"><h2>Default</h2><div class="demo-card demo-card--half">
+  <dl class="stat-grid">
+    <div class="stat-grid__item"><dd class="stat-grid__change">+4.5%<i data-lucide="arrow-up" aria-hidden="true"></i></dd><dd class="stat-grid__value">163.4M</dd><dt class="stat-grid__label">Last month website visits</dt></div>
+    <div class="stat-grid__item"><dd class="stat-grid__change stat-grid__change--bad">−1.12%<i data-lucide="arrow-down" aria-hidden="true"></i></dd><dd class="stat-grid__value">£768k</dd><dt class="stat-grid__label">Last month revenue</dt></div>
+    <div class="stat-grid__item"><dd class="stat-grid__change">+2%<i data-lucide="arrow-up" aria-hidden="true"></i></dd><dd class="stat-grid__value">6,567</dd><dt class="stat-grid__label">Avg. transactions</dt></div>
+    <div class="stat-grid__item"><dd class="stat-grid__change stat-grid__change--bad">−1.5%<i data-lucide="arrow-down" aria-hidden="true"></i></dd><dd class="stat-grid__value">£117</dd><dt class="stat-grid__label">Avg. order value</dt></div>
+    <div class="stat-grid__item"><dd class="stat-grid__change">+4.5%<i data-lucide="arrow-up" aria-hidden="true"></i></dd><dd class="stat-grid__value">6,010</dd><dt class="stat-grid__label">Customers</dt></div>
+    <div class="stat-grid__item"><dd class="stat-grid__change">+3%<i data-lucide="arrow-up" aria-hidden="true"></i></dd><dd class="stat-grid__value">£910</dd><dt class="stat-grid__label">Revenue per customer</dt></div>
+  </dl>
+  </div></section>
+  <section class="demo-section"><h2>Narrow</h2><div class="demo-card demo-card--narrow">
+  <dl class="stat-grid">
+    <div class="stat-grid__item"><dd class="stat-grid__change">+4.5%<i data-lucide="arrow-up" aria-hidden="true"></i></dd><dd class="stat-grid__value">163.4M</dd><dt class="stat-grid__label">Last month website visits</dt></div>
+    <div class="stat-grid__item"><dd class="stat-grid__change stat-grid__change--bad">−1.12%<i data-lucide="arrow-down" aria-hidden="true"></i></dd><dd class="stat-grid__value">£768k</dd><dt class="stat-grid__label">Last month revenue</dt></div>
+    <div class="stat-grid__item"><dd class="stat-grid__change">+2%<i data-lucide="arrow-up" aria-hidden="true"></i></dd><dd class="stat-grid__value">6,567</dd><dt class="stat-grid__label">Avg. transactions</dt></div>
+    <div class="stat-grid__item"><dd class="stat-grid__change stat-grid__change--bad">−1.5%<i data-lucide="arrow-down" aria-hidden="true"></i></dd><dd class="stat-grid__value">£117</dd><dt class="stat-grid__label">Avg. order value</dt></div>
+    <div class="stat-grid__item"><dd class="stat-grid__change">+4.5%<i data-lucide="arrow-up" aria-hidden="true"></i></dd><dd class="stat-grid__value">6,010</dd><dt class="stat-grid__label">Customers</dt></div>
+    <div class="stat-grid__item"><dd class="stat-grid__change">+3%<i data-lucide="arrow-up" aria-hidden="true"></i></dd><dd class="stat-grid__value">£910</dd><dt class="stat-grid__label">Revenue per customer</dt></div>
+  </dl>
+  </div></section>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

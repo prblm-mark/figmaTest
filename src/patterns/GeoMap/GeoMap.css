@@ -1,0 +1,14 @@
+/* GeoMap pattern (code-first, 2026-12-17; no Figma node yet) — a world map shaded by value, one lagoon hue. Set --geo-map-level (0 to 1)
+ * on a country with data; the rest stay neutral. The ramp starts from that neutral, so a country
+ * with data always stands out from one without, in dark mode too. Zoom with the buttons, drag, click or use the arrow
+ * keys to move when zoomed (GeoMap.js). */
+.geo-map { position: relative; }
+.geo-map__svg { display: block; inline-size: 100%; block-size: auto; }
+.geo-map--zoomed .geo-map__svg { cursor: grab; touch-action: none; }
+.geo-map--dragging .geo-map__svg { cursor: grabbing; }
+.geo-map__country { fill: var(--ao-surface-secondary); stroke: var(--ao-surface-primary); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.geo-map__country--data { fill: color-mix(in oklab, var(--ao-accent-lagoon-solid) calc(30% + var(--geo-map-level) * 70%), var(--ao-surface-secondary)); }
+.geo-map__country--data:hover { stroke: var(--ao-text-primary); }
+.geo-map__zoom { position: absolute; inset-block-end: 0; inset-inline-start: 0; display: flex; gap: var(--ao-spacing-3); }
+
+.geo-map__svg:focus-visible { outline: 2px solid var(--ao-surface-brand); outline-offset: 2px; }
