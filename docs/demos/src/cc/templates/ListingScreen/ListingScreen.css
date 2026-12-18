@@ -114,6 +114,25 @@
   .cc-listing__totals { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Hideable panels (2026-12-18, as the Marketing Dashboard's cards). The "…" menu ends the StatCard
+ * head; with one panel hidden, the other takes the full row (ListingScreen.js). */
+.cc-listing__panel-menu { flex: none; margin-inline-start: auto; }
+.cc-listing__panel-menu .dropdown__panel { inset-inline: auto 0; }
+.cc-listing__totals:has(> [data-hideable-panel][hidden]) { grid-template-columns: minmax(0, 1fr); }
+
+/* Hidden panels in the header kebab: the label, list and divider sit in the panel's own column. */
+.cc-listing-hidden-panels { display: contents; }
+
+/* Spoken status for hide / show / reset. Fixed, so it can never extend the page scroller. */
+.cc-listing__announce {
+  position: fixed;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ── Empty state ─────────────────────────────────────────
  * TODO(design:Listing): Datatables defines no empty state in Figma. This
  * mirrors EventPicker's `Type=Event Picker (no results)` (3108:6659) token

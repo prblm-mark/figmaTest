@@ -3516,3 +3516,86 @@
     init();
   }
 })();
+
+/* ── Hideable panels (designer, 2026-12-18; code-first, as the Marketing Dashboard's cards) ──
+ * A panel marked data-hideable-panel (the Orders totals' two StatCards) has Hide panel in its own
+ * "…" menu. The header kebab lists the hidden panels to show one at a time, and Reset layout shows
+ * them all. With one hidden, the other takes the full row; with both, the totals row goes.
+ * TODO(backend:Listing) listing-panel-visibility: hidden panels live in localStorage per screen
+ *   for the demo → save per user { screen: 'orders', hidden: [panelId…] } and render with it. */
+(function () {
+  'use strict';
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-hideable-panel]'));
+  var box = document.querySelector('[data-hidden-panels]');
+  if (!panels.length || !box) return;
+  var listing = document.querySelector('[data-listing]');
+  var KEY = 'cc-listing-hidden:' + ((listing && listing.getAttribute('data-listing')) || 'listing');
+  var list = box.querySelector('[data-hidden-list]');
+  var kebab = document.querySelector('.cc-header .cc-header__kebab');
+  var idOf = function (p) { return p.getAttribute('aria-labelledby'); };
+  var titleOf = function (p) { var t = document.getElementById(idOf(p)); return t ? t.textContent : 'Panel'; };
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var announce = document.createElement('span');
+  announce.className = 'cc-listing__announce';
+  announce.setAttribute('aria-live', 'polite');
+  document.body.appendChild(announce);
+
+  var sync = function (save) {
+    // A group whose panels are all hidden goes too, so it leaves no gap.
+    Array.prototype.slice.call(document.querySelectorAll('.cc-listing__totals')).forEach(function (g) {
+      var mine = panels.filter(function (p) { return g.contains(p); });
+      g.hidden = mine.length > 0 && mine.every(function (p) { return p.hidden; });
+    });
+    var hidden = panels.filter(function (p) { return p.hidden; });
+    list.innerHTML = hidden.map(function (p) {
+      var t = esc(titleOf(p));
+      return '<li role="none"><button type="button" class="dropdown-item dropdown-item--sm" role="menuitem" data-panel-show="' + esc(idOf(p)) +
+        '" aria-label="Show ' + t + '"><i data-lucide="eye" aria-hidden="true"></i><span data-text="' + t + '">' + t + '</span></button></li>';
+    }).join('');
+    box.hidden = !hidden.length;
+    if (window.lucide) window.lucide.createIcons();
+    if (save) {
+      try {
+        if (hidden.length) localStorage.setItem(KEY, JSON.stringify(hidden.map(idOf)));
+        else localStorage.removeItem(KEY);
+      } catch (err) { /* demo only */ }
+    }
+  };
+
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (err) { saved = null; }
+  if (Array.isArray(saved)) panels.forEach(function (p) { if (saved.indexOf(idOf(p)) >= 0) p.hidden = true; });
+  sync(false);
+
+  document.addEventListener('click', function (e) {
+    var hide = e.target.closest('[data-panel-hide]');
+    if (hide) {
+      var panel = hide.closest('[data-hideable-panel]');
+      if (!panel) return;
+      panel.hidden = true;
+      sync(true);
+      announce.textContent = titleOf(panel) + ' hidden. More actions, in the page header, shows it again.';
+      if (kebab) kebab.focus();
+      return;
+    }
+    var show = e.target.closest('[data-panel-show]');
+    if (show) {
+      var p = panels.filter(function (x) { return idOf(x) === show.getAttribute('data-panel-show'); })[0];
+      if (!p) return;
+      p.hidden = false;
+      sync(true);
+      announce.textContent = titleOf(p) + ' shown';
+      p.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+      var trigger = p.querySelector('.dropdown__trigger');
+      if (trigger) trigger.focus({ preventScroll: true });
+      return;
+    }
+    if (e.target.closest('[data-listing-reset]')) {
+      panels.forEach(function (x) { x.hidden = false; });
+      sync(true);
+      announce.textContent = 'Layout reset, every panel shown';
+    }
+  });
+})();

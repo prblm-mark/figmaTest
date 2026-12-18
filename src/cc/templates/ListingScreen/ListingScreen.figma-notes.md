@@ -3279,3 +3279,13 @@ Spec for the tree: `src/cc/patterns/TopicTree/TopicTree.figma-notes.md`. Build n
 - 1400 and 390 wide, dark and light: no horizontal overflow; at 390 the panel stacks under the tree and selecting a topic scrolls it into view.
 - Search "image" draws the same result in both views; the tree shows 4 muted ancestors on the path to Images.
 - Switch position identical in Hierarchy and List.
+
+## Hideable panels (designer, 2026-12-18; code-first)
+
+The two Orders totals panels (StatCard Xl) each end their head with a "…" menu (Button Tertiary sm icon +
+Dropdown, `.cc-listing__panel-menu`) holding **Hide panel**, as the Marketing Dashboard's cards do. The page
+header gets the same kebab as the Marketing Dashboard: a **Hidden panels** label listing each hidden panel to
+show it again, a divider, then **Reset layout**, which shows them all. With one panel hidden the other takes
+the full row; with both hidden the totals row goes. Hidden panels are saved per viewer and screen
+(localStorage `cc-listing-hidden:orders`; `TODO(backend:Listing) listing-panel-visibility`). Any panel marked
+`data-hideable-panel` with an `aria-labelledby` title gets the behaviour from `ListingScreen.js`.
