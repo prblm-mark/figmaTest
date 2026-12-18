@@ -463,6 +463,19 @@
               <h1 class="cc-header__title" data-listing-title>Orders</h1>
             </div>
           </div>
+          <!-- Hidden panels come back from here, one at a time or all with Reset layout — as on the
+               Marketing Dashboard (ListingScreen.js, panel hiding). -->
+          <div class="cc-header__actions"><div class="dropdown">
+            <button class="cc-header__kebab dropdown__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="More actions"><i data-lucide="ellipsis-vertical" aria-hidden="true"></i></button>
+            <div class="dropdown__panel" role="menu" aria-label="More actions">
+              <div class="cc-listing-hidden-panels" data-hidden-panels hidden>
+                <p class="dropdown__label" id="cc-listing-hidden-label">Hidden panels</p>
+                <ul class="dropdown__list" role="group" aria-labelledby="cc-listing-hidden-label" data-hidden-list></ul>
+                <hr class="dropdown__divider">
+              </div>
+              <ul class="dropdown__list"><li role="none"><button type="button" class="dropdown-item dropdown-item--sm" role="menuitem" data-listing-reset><i data-lucide="rotate-ccw" aria-hidden="true"></i><span data-text="Reset layout">Reset layout</span></button></li></ul>
+            </div>
+          </div></div>
         </header>
         </div>
 
@@ -601,13 +614,14 @@
              GBP first. The Exclude Tax filter flips incTax and the meta
              line's "inc tax" → "ex tax". -->
         <section class="cc-listing__totals" aria-label="Paid order totals" data-backend-todo="listing-orders-totals">
-          <div class="stat-card stat-card--xl stat-card--lagoon">
+          <div class="stat-card stat-card--xl stat-card--lagoon" role="group" aria-labelledby="cc-listing-total-order" data-hideable-panel>
             <div class="stat-card__head">
               <div class="stat-card__icon-wrap"><i data-lucide="receipt-pound-sterling" aria-hidden="true"></i></div>
               <div class="stat-card__text">
-                <p class="stat-card__title">Order total</p>
+                <p class="stat-card__title" id="cc-listing-total-order">Order total</p>
                 <p class="stat-card__meta">Paid orders · inc tax</p>
               </div>
+              <div class="dropdown cc-listing__panel-menu"><button type="button" class="btn btn--tertiary btn--sm btn--icon dropdown__trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Order total actions"><i data-lucide="ellipsis" aria-hidden="true"></i></button><div class="dropdown__panel" role="menu" aria-label="Order total actions"><ul class="dropdown__list"><li role="none"><button type="button" class="dropdown-item" role="menuitem" data-panel-hide><i data-lucide="eye-off" aria-hidden="true"></i><span data-text="Hide panel">Hide panel</span></button></li></ul></div></div>
             </div>
             <p class="stat-card__value">£47,618.25 <span class="stat-card__unit">GBP</span></p>
             <dl class="stat-card__breakdown" aria-label="Other currencies">
@@ -615,13 +629,14 @@
               <div class="stat-card__breakdown-item"><dt class="stat-card__breakdown-label">EUR</dt><dd class="stat-card__breakdown-value">€2,115.00</dd></div>
             </dl>
           </div>
-          <div class="stat-card stat-card--xl stat-card--jade">
+          <div class="stat-card stat-card--xl stat-card--jade" role="group" aria-labelledby="cc-listing-total-payments" data-hideable-panel>
             <div class="stat-card__head">
               <div class="stat-card__icon-wrap"><i data-lucide="badge-pound-sterling" aria-hidden="true"></i></div>
               <div class="stat-card__text">
-                <p class="stat-card__title">Payments received</p>
+                <p class="stat-card__title" id="cc-listing-total-payments">Payments received</p>
                 <p class="stat-card__meta">Paid orders · inc tax</p>
               </div>
+              <div class="dropdown cc-listing__panel-menu"><button type="button" class="btn btn--tertiary btn--sm btn--icon dropdown__trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Payments received actions"><i data-lucide="ellipsis" aria-hidden="true"></i></button><div class="dropdown__panel" role="menu" aria-label="Payments received actions"><ul class="dropdown__list"><li role="none"><button type="button" class="dropdown-item" role="menuitem" data-panel-hide><i data-lucide="eye-off" aria-hidden="true"></i><span data-text="Hide panel">Hide panel</span></button></li></ul></div></div>
             </div>
             <p class="stat-card__value">£1,774.95 <span class="stat-card__unit">GBP</span></p>
             <dl class="stat-card__breakdown" aria-label="Other currencies">

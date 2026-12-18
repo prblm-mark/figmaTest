@@ -1027,6 +1027,13 @@
      "needs": "Return totals with the rows payload, computed over the SAME filtered set: { totals:{ scope:'paid', incTax:bool, order:[{currency, amount}], payment:[{currency, amount}] } }, GBP first. Render GBP as the headline value, the rest as breakdown items; a currency with no payments is simply omitted. The Exclude Tax filter flips incTax and the meta line's 'inc tax' to 'ex tax'. Format amounts server-side or pass ISO codes for Intl.NumberFormat."
     },
     {
+     "id": "listing-panel-visibility",
+     "category": "needs-backend",
+     "element": "Hide panel in each Orders total panel's menu; the header kebab's Hidden panels list and Reset layout",
+     "current": "Hidden panels are kept in localStorage per screen (cc-listing-hidden:orders); Reset layout clears it and shows both",
+     "needs": "Save per user { screen: 'orders', hidden: [panelId…] } and render with it; unknown panels show"
+    },
+    {
      "id": "listing-default-filters",
      "category": "needs-backend",
      "element": ".filter-bar (data-backend-todo=\"listing-default-filters\")",
