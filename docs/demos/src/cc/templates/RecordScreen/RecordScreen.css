@@ -1217,16 +1217,19 @@
 /* ── Colour-coded topics (code-first, 2026-10-15; Markus) ────────────────────────────────────────────
  * The same linked chip as every tag (Button Tertiary xs), on its topic's accent. Live colours come from
  * each topic's own setting; the demo maps a few (record_markup.TOPIC_HUES). */
-.topic-chip--jade,
-.topic-chip--jade:hover {
-  color: var(--ao-accent-jade-soft-fg);
-  background-color: var(--ao-accent-jade-soft);
+/* Only accents whose soft-fg on soft reads 4.5:1 or more in BOTH themes (the chip is 12px text) — measured
+ * 2026-12-18: emerald 4.84 light / 5.39 dark, violet-radix 5.51 / 5.42. Jade (4.19 / 3.87) and purple
+ * (5.92 / 4.12) were used first and failed. Passing in both: emerald, violet-radix, mid-blue, dark-blue. */
+.topic-chip--emerald,
+.topic-chip--emerald:hover {
+  color: var(--ao-accent-emerald-soft-fg);
+  background-color: var(--ao-accent-emerald-soft);
 }
 
-.topic-chip--purple,
-.topic-chip--purple:hover {
-  color: var(--ao-accent-purple-soft-fg);
-  background-color: var(--ao-accent-purple-soft);
+.topic-chip--violet-radix,
+.topic-chip--violet-radix:hover {
+  color: var(--ao-accent-violet-radix-soft-fg);
+  background-color: var(--ao-accent-violet-radix-soft);
 }
 
 .topic-chip:hover span {
