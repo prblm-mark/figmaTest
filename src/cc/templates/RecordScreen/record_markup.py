@@ -267,8 +267,9 @@ def web_copy(url):
 # Colour-coded topics (Markus, 2026-10-15): live colours a topic from its own setting; the demo gives a few
 # topics an accent so the chips read as the live ones do. Unlisted topics stay neutral.
 # TODO(backend:RecordScreen) record-topic-colours: each topic's colour → the topic's own colour setting
-TOPIC_HUES = {"Commerce": "jade", "Ecommerce": "jade", "eMedia": "jade", "Control": "purple",
-              "Publishing and Media": "jade"}
+# Hues are limited to accents that pass 4.5:1 in both themes (see RecordScreen.css, Colour-coded topics).
+TOPIC_HUES = {"Commerce": "emerald", "Ecommerce": "emerald", "eMedia": "emerald", "Control": "violet-radix",
+              "Publishing and Media": "emerald"}
 
 
 def topic_chip(name):
